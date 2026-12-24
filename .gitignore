@@ -1,0 +1,48 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+media/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ML artifacts (track selected models explicitly later)
+# Do not ignore all model files globally.
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Frontend dependencies
+node_modules/
+
+# IDE
+.idea/
+
+# Local UI integration backups
+.ui-v2.1-backup/
+.ui-v2.1-staging/
+static/src/*.backup

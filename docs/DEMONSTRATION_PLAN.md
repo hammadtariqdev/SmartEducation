@@ -1,0 +1,81 @@
+﻿# Final Demonstration Plan
+
+## Objective
+
+Demonstrate a coherent educational platform with meaningful integration of all six mandatory components.
+
+## Proposed Demonstration Sequence
+
+### 1. Application and Authentication
+
+- Open the application.
+- Sign in as a student.
+- Show role-specific access and navigation.
+
+### 2. Academic Dashboard
+
+- Show academic records.
+- Explain visualized performance.
+- Identify strengths and weaknesses.
+
+### 3. EDA
+
+- Present the notebook.
+- Explain data cleaning, statistical findings and visualizations.
+
+### 4. Machine Learning
+
+- Demonstrate academic prediction.
+- Show classification and academic risk.
+- Explain model evaluation metrics.
+
+### 5. Deep Learning
+
+- Demonstrate the selected educational recognition/classification task.
+- Explain training and evaluation.
+
+### 6. Generative AI
+
+- Generate study notes.
+- Generate MCQs.
+- Explain a difficult concept.
+- Summarize educational material.
+
+### 7. Agentic AI
+
+Demonstrate the complete workflow:
+
+1. Analyze academic performance.
+2. Identify weak subjects or topics.
+3. Invoke learning-plan generation.
+4. Recommend suitable resources.
+5. Save and display the resulting plan.
+
+Show the actual tool execution sequence.
+
+### 8. Teacher Experience
+
+- Show student monitoring.
+- Review progress and academic insights.
+
+### 9. Documentation and Source Code
+
+- Show repository structure.
+- Explain architecture.
+- Present notebooks, model artifacts and project documentation.
+
+## Demonstration Integrity
+
+Use clearly labeled demonstration data where real student records are unavailable.
+
+Never claim a model is trained, accurate or integrated without supporting evidence.
+
+## Final Checklist
+
+- [ ] All six components demonstrated.
+- [ ] Student and teacher workflows functional.
+- [ ] Agentic workflow uses multiple tools.
+- [ ] No critical runtime errors.
+- [ ] Dataset references available.
+- [ ] Source code accessible.
+- [ ] Documentation synchronized.
