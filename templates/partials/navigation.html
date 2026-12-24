@@ -1,0 +1,12 @@
+{% load static %}{# Integration: replace # with {% url %} and set aria-current from the request. #}
+<nav aria-label="Primary" class="mt-4 space-y-1 overflow-y-auto">
+<a href="#" class="nav-link" title="Overview" aria-current="page"><svg class="icon" aria-hidden="true"><use href="{% static 'assets/icons/sprite.svg' %}#home"/></svg><span class="sb-text">Overview</span></a>
+<p class="sb-text px-3 pt-4 pb-1 text-xs font-medium text-muted">Academics</p>
+<a href="#" class="nav-link" title="My Performance"><svg class="icon" aria-hidden="true"><use href="{% static 'assets/icons/sprite.svg' %}#chart"/></svg><span class="sb-text">My Performance</span></a>
+<a href="#" class="nav-link" title="Assessments"><svg class="icon" aria-hidden="true"><use href="{% static 'assets/icons/sprite.svg' %}#check"/></svg><span class="sb-text">Assessments</span></a>
+<a href="#" class="nav-link" title="Learning Plan"><svg class="icon" aria-hidden="true"><use href="{% static 'assets/icons/sprite.svg' %}#plan"/></svg><span class="sb-text">Learning Plan</span></a>
+<a href="#" class="nav-link" title="AI Learning Assistant"><svg class="icon" aria-hidden="true"><use href="{% static 'assets/icons/sprite.svg' %}#spark"/></svg><span class="sb-text">AI Learning Assistant</span></a>
+<a href="#" class="nav-link" title="Resources"><svg class="icon" aria-hidden="true"><use href="{% static 'assets/icons/sprite.svg' %}#book"/></svg><span class="sb-text">Resources</span></a>
+<hr class="border-line">
+<a href="#" class="nav-link" title="Settings"><svg class="icon" aria-hidden="true"><use href="{% static 'assets/icons/sprite.svg' %}#gear"/></svg><span class="sb-text">Settings</span></a>
+</nav>

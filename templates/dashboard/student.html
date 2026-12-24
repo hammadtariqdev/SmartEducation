@@ -1,0 +1,65 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Overview | Smart Education{% endblock %}
+{% block content %}
+{# Integration: every value below is illustrative placeholder data. #}
+<div class="border-b border-line pb-5"><p class="badge tone-brand mb-3">Fall semester 2026</p>
+{% include "components/page_header.html" with title="Welcome back, Ayesha" subtitle="Your average is up this month. Physics needs attention next." action="View today’s plan" target="plan-dialog" %}</div>
+
+<section aria-labelledby="overview-h" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><h2 id="overview-h" class="sr-only">Performance overview</h2>
+{% include "components/stat_card.html" with label="Overall performance" value="78" unit="%" percent="78" note="Up 4 points since last month" tone="ok" %}
+{% include "components/stat_card.html" with label="Average marks" value="74.5" percent="74" note="Out of 100, across 5 subjects" %}
+{% include "components/stat_card.html" with label="Completed assessments" value="18/24" percent="75" note="6 remaining this semester" %}
+{% include "components/stat_card.html" with label="Learning progress" value="62" unit="%" percent="62" note="31 of 50 plan tasks done" tone="warn" %}
+</section>
+
+<div class="grid gap-4 xl:grid-cols-3">
+<section class="card flex flex-col xl:col-span-2"><h2>Performance over time</h2><p class="muted">Monthly average in percent (sample data)</p>
+<figure class="mt-6 flex min-h-56 flex-1 flex-col" role="img" aria-label="Sample monthly averages: Jul 64%, Aug 68%, Sep 66%, Oct 72%, Nov 74%, Dec 78%">
+<div class="flex flex-1 gap-2" aria-hidden="true"><div class="muted -my-2 flex flex-col justify-between text-xs tabular-nums"><span>90</span><span>80</span><span>70</span><span>60</span></div>
+<div class="relative flex-1"><svg viewBox="0 0 600 200" preserveAspectRatio="none" class="absolute inset-0 size-full overflow-visible text-brand">
+<path d="M0 0H600M0 66.7H600M0 133.3H600M0 200H600" class="stroke-line" vector-effect="non-scaling-stroke"/>
+<polygon points="50,200 50,173 150,147 250,160 350,120 450,107 550,80 550,200" fill="currentColor" opacity=".08"/>
+<polyline points="50,173 150,147 250,160 350,120 450,107 550,80" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+<path d="M50 173h0M150 147h0M250 160h0M350 120h0M450 107h0M550 80h0" stroke="currentColor" stroke-width="9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+<span class="absolute -translate-x-1/2 -translate-y-6 text-xs font-medium tabular-nums" style="left:8.33%;top:86.7%">64</span><span class="absolute -translate-x-1/2 -translate-y-6 text-xs font-medium tabular-nums" style="left:25.00%;top:73.3%">68</span><span class="absolute -translate-x-1/2 -translate-y-6 text-xs font-medium tabular-nums" style="left:41.67%;top:80.0%">66</span><span class="absolute -translate-x-1/2 -translate-y-6 text-xs font-medium tabular-nums" style="left:58.33%;top:60.0%">72</span><span class="absolute -translate-x-1/2 -translate-y-6 text-xs font-medium tabular-nums" style="left:75.00%;top:53.3%">74</span><span class="absolute -translate-x-1/2 -translate-y-6 text-xs font-medium tabular-nums" style="left:91.67%;top:40.0%">78</span></div></div>
+<div class="muted mt-2 ml-6 grid grid-cols-6 text-center text-xs" aria-hidden="true"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div></figure></section>
+<section class="card"><h2>Subject performance</h2><p class="muted">Score and standing</p><ul class="mt-5 space-y-5">
+<li><p class="mb-2 flex items-center gap-2"><span class="flex-1">Computer Science</span>{% include "components/badge.html" with label="Strong" tone="ok" %}<b class="w-10 text-right tabular-nums">88%</b></p>{% include "components/progress_bar.html" with value="88" name="Computer Science" tone="ok" %}</li>
+<li><p class="mb-2 flex items-center gap-2"><span class="flex-1">English</span>{% include "components/badge.html" with label="Strong" tone="ok" %}<b class="w-10 text-right tabular-nums">81%</b></p>{% include "components/progress_bar.html" with value="81" name="English" tone="ok" %}</li>
+<li><p class="mb-2 flex items-center gap-2"><span class="flex-1">Mathematics</span>{% include "components/badge.html" with label="On track" tone="brand" %}<b class="w-10 text-right tabular-nums">73%</b></p>{% include "components/progress_bar.html" with value="73" name="Mathematics" tone="brand" %}</li>
+<li><p class="mb-2 flex items-center gap-2"><span class="flex-1">Chemistry</span>{% include "components/badge.html" with label="On track" tone="brand" %}<b class="w-10 text-right tabular-nums">70%</b></p>{% include "components/progress_bar.html" with value="70" name="Chemistry" tone="brand" %}</li>
+<li><p class="mb-2 flex items-center gap-2"><span class="flex-1">Physics</span>{% include "components/badge.html" with label="Needs work" tone="bad" %}<b class="w-10 text-right tabular-nums">58%</b></p>{% include "components/progress_bar.html" with value="58" name="Physics" tone="bad" %}</li>
+</ul></section>
+</div>
+
+<div class="grid gap-4 xl:grid-cols-3">
+<section class="card xl:col-span-2"><h2>Assessment results</h2><div ><table class="tbl mt-3"><caption class="sr-only">Recent assessment results</caption><thead><tr><th scope="col">Assessment</th><th scope="col">Date</th><th scope="col">Score</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">Data structures midterm</th><td data-label="Date">18 Dec</td><td data-label="Score">44/50</td><td data-label="Result">{% include "components/badge.html" with label="Strong" tone="ok" %}</td></tr>
+<tr><th scope="row">Calculus quiz 4</th><td data-label="Date">15 Dec</td><td data-label="Score">14/20</td><td data-label="Result">{% include "components/badge.html" with label="Fair" tone="warn" %}</td></tr>
+<tr><th scope="row">Physics quiz 3</th><td data-label="Date">12 Dec</td><td data-label="Score">29/50</td><td data-label="Result">{% include "components/badge.html" with label="Needs work" tone="bad" %}</td></tr></tbody></table></div></section>
+<section class="card"><h2>Weak areas</h2><p class="muted">Highest priority first</p><ol class="divide-y divide-line">
+<li class="py-3"><p class="mb-2 flex justify-between gap-2">Physics: rotational motion {% include "components/badge.html" with label="High" tone="bad" %}</p>{% include "components/progress_bar.html" with value="42" name="Rotational motion score" tone="bad" %}<p class="muted mt-1 text-xs">42%. Rework torque examples.</p></li>
+<li class="py-3"><p class="mb-2 flex justify-between gap-2">Math: integration by parts {% include "components/badge.html" with label="Medium" tone="warn" %}</p>{% include "components/progress_bar.html" with value="55" name="Integration score" tone="warn" %}<p class="muted mt-1 text-xs">55%. Practise 10 problems.</p></li></ol></section>
+</div>
+
+<div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+<section class="card" id="plan"><div class="flex justify-between"><h2>Today’s learning plan</h2><a href="#" class="tone-brand font-medium">View plan</a></div><ul class="divide-y divide-line">
+<li><label class="row"><input type="checkbox" checked class="peer size-4"><span class="flex-1 peer-checked:line-through">Review torque notes<span class="muted block text-xs">20 min</span></span>{% include "components/badge.html" with label="High" tone="bad" %}</label></li>
+<li><label class="row"><input type="checkbox" class="peer size-4"><span class="flex-1 peer-checked:line-through">Integration practice<span class="muted block text-xs">35 min</span></span>{% include "components/badge.html" with label="Medium" tone="warn" %}</label></li>
+<li><label class="row"><input type="checkbox" class="peer size-4"><span class="flex-1 peer-checked:line-through">Read essay feedback<span class="muted block text-xs">10 min</span></span>{% include "components/badge.html" with label="Low" %}</label></li></ul></section>
+<section class="card flex flex-col items-start border-t-4 !border-t-brand"><span class="avatar mb-3"><svg class="icon " aria-hidden="true"><use href="{% static 'assets/icons/sprite.svg' %}#spark"/></svg></span><h2>AI learning assistant</h2><p class="muted mt-1">Study support built around your results.</p><ul class="my-4 w-full divide-y divide-line [&>li]:py-2"><li>Identify weak topics</li><li>Explain difficult concepts</li><li>Suggest learning resources</li><li>Help organize study plans</li></ul>{% include "components/button.html" with label="Preview assistant" target="assistant" extra="mt-auto" %}</section>
+<section class="card md:col-span-2 xl:col-span-1"><h2>Recent activity</h2><ul class="mt-3 ml-1 border-l border-line [&>li]:relative [&>li]:pl-4 [&>li]:before:absolute [&>li]:before:top-4.5 [&>li]:before:-left-1 [&>li]:before:size-2 [&>li]:before:rounded-full [&>li]:before:bg-brand">
+<li class="py-3">Completed Data structures midterm<p class="muted text-xs">18 December</p></li>
+<li class="py-3">Learning plan updated<p class="muted text-xs">16 December</p></li>
+<li class="py-3">Completed Calculus quiz 4<p class="muted text-xs">15 December</p></li></ul></section>
+</div>
+{# Presentation examples only. Remove once real states are wired. #}
+<details class="card"><summary class="font-medium">Preview loading, empty and error states</summary><div class="mt-4 grid gap-4 md:grid-cols-2">
+<div class="state">{% include "components/loading.html" %}</div>
+{% include "components/empty_state.html" with title="No assessments yet" text="Results appear here after your first graded assessment." %}
+{% include "components/empty_state.html" with title="No recent activity" text="Complete a learning task to start your history." %}
+{% include "components/error_state.html" with title="Couldn’t load this section" text="Check your connection, then try again." %}
+</div></details>
+{% include "components/modal.html" with id="plan-dialog" title="Today’s plan" text="Review torque notes (20 min), integration practice (35 min), then essay feedback (10 min)." %}
+{% include "components/modal.html" with id="assistant" title="AI learning assistant" text="The assistant isn’t connected yet. This is an interface preview." %}
+{% endblock %}

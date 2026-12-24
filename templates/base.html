@@ -1,0 +1,24 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Smart Education{% endblock %}</title>
+<script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark');if(localStorage.sidebar)document.documentElement.classList.add('sb-collapsed')}catch(e){}</script>
+<link rel="stylesheet" href="{% static 'css/output.css' %}">
+<script src="{% static 'js/htmx.min.js' %}" defer></script>
+<script src="{% static 'js/theme.js' %}" defer></script>
+<script src="{% static 'js/sidebar.js' %}" defer></script>
+<script src="{% static 'js/ui.js' %}" defer></script>
+</head>
+<body>
+{% block body %}
+<a href="#main" class="btn btn-primary sr-only focus:not-sr-only focus:fixed focus:z-50">Skip to content</a>
+{% include "components/sidebar.html" %}
+<button type="button" class="scrim" tabindex="-1" aria-label="Close menu" data-sidebar-close></button>
+<div class="shell">
+{% include "components/topbar.html" %}
+<main id="main" class="mx-auto max-w-7xl space-y-6 p-4 sm:p-6">{% block content %}{% endblock %}</main>
+</div>
+{% endblock %}
+</body>
+</html>

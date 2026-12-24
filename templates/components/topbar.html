@@ -1,0 +1,12 @@
+{% load static %}<header class="sticky top-0 z-20 flex items-center gap-2 border-b border-line bg-surface px-4 py-2.5">
+<button class="icon-btn" data-sidebar-toggle aria-controls="sidebar" aria-label="Toggle sidebar"><svg class="icon"><use href="{% static 'assets/icons/sprite.svg' %}#menu"/></svg></button>
+{% include "components/breadcrumbs.html" %}
+<label class="relative ml-auto hidden md:block"><span class="sr-only">Search</span><svg class="icon muted absolute top-2.5 left-3" aria-hidden="true"><use href="{% static 'assets/icons/sprite.svg' %}#search"/></svg><input type="search" class="field !w-72 !pl-10 !py-2" placeholder="Search subjects or resources"></label>
+<div class="ml-auto flex items-center gap-1 md:ml-2">
+<button type="button" class="icon-btn md:hidden" data-open="search-dialog" aria-label="Search" aria-haspopup="dialog"><svg class="icon " aria-hidden="true"><use href="{% static 'assets/icons/sprite.svg' %}#search"/></svg></button>
+{% include "partials/notifications.html" %}
+{% include "components/theme_toggle.html" %}
+{% include "partials/user_menu.html" %}
+</div>
+</header>
+<dialog id="search-dialog" class="!mt-3" aria-labelledby="search-title"><div class="mb-3 flex items-center justify-between"><h2 id="search-title">Search</h2><form method="dialog"><button class="icon-btn" aria-label="Close search"><svg class="icon " aria-hidden="true"><use href="{% static 'assets/icons/sprite.svg' %}#x"/></svg></button></form></div><input type="search" class="field" aria-label="Search subjects or resources" placeholder="Search subjects or resources" autofocus><p class="muted mt-3">Search isn’t connected yet.</p></dialog>

@@ -1,0 +1,1 @@
+<button type="{{ type|default:'button' }}" class="btn btn-{{ variant|default:'primary' }} {{ extra }}"{% if target %} data-open="{{ target }}"{% endif %}{% if disabled %} disabled{% endif %}>{{ label }}</button>

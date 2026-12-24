@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@source "../../templates";
+
+:root{--bg:#F5F7FB;--surface:#fff;--ink:#172033;--muted:#5b6b82;--line:#E2E8F0;--brand:#4F46E5;--brand-h:#4338CA;--on-brand:#fff;--field:#7b879b;--ok:#166534;--warn:#92400E;--bad:#B91C1C;color-scheme:light}
+.dark{--bg:#0B1220;--surface:#111827;--ink:#E5E7EB;--muted:#94A3B8;--line:#263244;--brand:#818CF8;--brand-h:#A5B4FC;--on-brand:#0B1220;--field:#64748B;--ok:#4ADE80;--warn:#FBBF24;--bad:#F87171;color-scheme:dark}
+@custom-variant dark (&:where(.dark,.dark *));
+@theme inline{--color-field:var(--field);--color-bg:var(--bg);--color-surface:var(--surface);--color-ink:var(--ink);--color-muted:var(--muted);--color-line:var(--line);--color-brand:var(--brand);--color-ok:var(--ok);--color-warn:var(--warn);--color-bad:var(--bad);--font-sans:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif}
+
+@layer base{
+body{@apply bg-bg text-ink font-sans text-sm antialiased}
+h1{@apply text-2xl font-semibold tracking-tight}h2{@apply text-base font-semibold}h3{@apply text-sm font-medium}
+:focus-visible{@apply outline-2 outline-offset-2 outline-brand}
+button,summary{@apply cursor-pointer}summary{@apply list-none}
+}
+@layer components{
+.icon{@apply size-5 shrink-0 fill-none stroke-current;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card{@apply min-w-0 rounded-xl border border-line bg-surface p-5}
+.muted{@apply text-muted}
+.btn{@apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium disabled:opacity-50 disabled:pointer-events-none}
+.btn-primary{@apply bg-brand text-(--on-brand) hover:bg-(--brand-h) active:translate-y-px}
+.btn-ghost{@apply border border-line bg-surface hover:bg-bg active:translate-y-px}
+.icon-btn{@apply grid size-10 place-items-center rounded-lg hover:bg-bg active:bg-line}
+.field{@apply min-h-11 w-full rounded-lg border border-field bg-surface px-3 py-2.5 placeholder:text-muted hover:border-muted focus:border-brand aria-invalid:border-bad disabled:opacity-50}
+.badge{@apply inline-block rounded-md px-2 py-0.5 text-xs font-medium bg-current/10}
+.tone-ok{@apply text-ok}.tone-warn{@apply text-warn}.tone-bad{@apply text-bad}.tone-brand{@apply text-brand}.tone-muted{@apply text-muted}
+.bar{@apply h-1.5 overflow-hidden rounded-full bg-line}.bar>i{@apply block h-full rounded-full bg-current}
+.nav-link{@apply flex items-center gap-3 rounded-lg px-3 py-2 text-muted hover:bg-bg hover:text-ink aria-[current=page]:bg-brand/10 aria-[current=page]:text-brand aria-[current=page]:font-medium}
+.menu{@apply absolute right-0 z-30 mt-2 w-64 rounded-xl border border-line bg-surface p-2 shadow-lg}
+.avatar{@apply grid size-9 shrink-0 place-items-center rounded-full bg-brand/15 text-xs font-semibold text-brand}
+.row{@apply flex items-center gap-3 py-3}
+.skeleton{@apply h-3 animate-pulse rounded bg-line motion-reduce:animate-none}
+.tbl{@apply w-full text-left tabular-nums}.tbl thead th{@apply border-b border-line py-2 text-xs font-medium text-muted}.tbl tbody :is(th,td){@apply border-b border-line py-3 font-normal}
+.state{@apply rounded-lg border border-dashed border-line p-5 text-center}
+@media (width<40rem){.tbl,.tbl tbody,.tbl tr,.tbl tbody th{display:block}.tbl thead{@apply sr-only}.tbl tr{@apply border-b border-line py-2}.tbl tbody :is(th,td){border:0;padding-block:.2rem}.tbl tbody th{font-weight:500}.tbl td{@apply flex justify-between}.tbl td::before{content:attr(data-label);@apply text-muted}}
+}
+[data-tip]{position:relative}
+[data-tip]:is(:hover,:focus-visible)::after{content:attr(data-tip);@apply absolute top-full left-1/2 z-40 mt-1 -translate-x-1/2 rounded-md bg-ink px-2 py-1 text-xs whitespace-nowrap text-surface}
+.sidebar{@apply fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-line bg-surface p-3 overflow-y-auto max-lg:invisible max-lg:-translate-x-full;transition:translate .2s,width .2s,visibility 0s .2s}
+.nav-open .sidebar{@apply max-lg:visible max-lg:translate-x-0;transition:translate .2s}
+body.nav-open{@apply max-lg:overflow-hidden}
+.scrim{@apply fixed inset-0 z-30 hidden bg-black/50}.nav-open .scrim{@apply max-lg:block}
+.shell{@apply lg:pl-64;transition:padding .2s}
+@media (width>=64rem){
+.sidebar{visibility:visible;transition:width .2s}
+.sb-collapsed .sidebar>:first-child{justify-content:center;padding-inline:0}.sb-collapsed .sidebar .nav-link{justify-content:center;padding-inline:0}
+.sb-collapsed .sidebar{width:4.5rem}.sb-collapsed .shell{padding-left:4.5rem}
+.sb-collapsed .sb-text{@apply sr-only}
+.sb-collapsed .nav-link{justify-content:center}
+}
+dialog{@apply m-auto w-[min(28rem,calc(100%-2rem))] rounded-xl border border-line bg-surface p-6 text-ink backdrop:bg-black/50}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
