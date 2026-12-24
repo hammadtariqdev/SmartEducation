@@ -1,23 +1,136 @@
-{% extends "base.html" %}{% load static %}
+
+{% extends "base.html" %}
+{% load static %}
+
 {% block title %}Sign in | Smart Education{% endblock %}
+
 {% block body %}
 <main class="grid min-h-screen lg:grid-cols-2">
-<section class="hidden flex-col justify-between bg-[#312E81] p-12 text-white lg:flex">
-<strong class="text-lg text-white">Smart Education</strong>
-<div><p class="max-w-md text-4xl leading-tight font-semibold">See where you stand, and what to study next.</p>
-<svg viewBox="0 0 400 160" class="mt-10 w-full max-w-md" role="img" aria-label="Illustration of rising performance"><path d="M0 40H400M0 90H400M0 140H400" stroke="#fff" opacity=".15"/><polyline points="10,135 80,112 150,120 220,80 300,66 388,22" fill="none" stroke="#A5B4FC" stroke-width="3"/><g fill="#fff"><circle cx="10" cy="135" r="5"/><circle cx="80" cy="112" r="5"/><circle cx="150" cy="120" r="5"/><circle cx="220" cy="80" r="5"/><circle cx="300" cy="66" r="5"/><circle cx="388" cy="22" r="7"/></g></svg></div>
-<p class="text-indigo-200">Performance insight and learning plans in one place.</p>
-</section>
-<section class="relative grid place-items-center bg-surface p-6">
-<div class="absolute top-4 right-4">{% include "components/theme_toggle.html" %}</div>
-{# Integration: add method="post", action, csrf_token, server errors; remove data-demo-form and novalidate. #}
-<form class="w-full max-w-sm space-y-5" data-demo-form novalidate>
-<div><p class="mb-6 font-semibold text-brand lg:hidden">Smart Education</p><h1>Sign in</h1><p class="muted mt-1">Use your institution account.</p></div>
-<div><label for="username" class="mb-1 block font-medium">Username</label><input id="username" name="username" class="field" autocomplete="username" required aria-describedby="username-error"><p id="username-error" class="tone-bad mt-1 text-xs" hidden>Enter your username.</p></div>
-<div><label for="password" class="mb-1 block font-medium">Password</label><div class="flex gap-2"><input id="password" name="password" type="password" class="field" autocomplete="current-password" required aria-describedby="password-error"><button type="button" class="btn btn-ghost w-20" data-password="password" aria-label="Show password">Show</button></div><p id="password-error" class="tone-bad mt-1 text-xs" hidden>Enter your password.</p></div>
-<label class="flex items-center gap-2"><input type="checkbox" name="remember" class="size-4 accent-(--brand)"> Remember me</label>
-{% include "components/button.html" with type="submit" label="Sign in" extra="w-full" %}
-</form>
-</section>
+
+    <!-- Branding panel -->
+    <section class="hidden flex-col justify-between bg-[#312E81] p-12 text-white lg:flex">
+        <strong class="text-lg text-white">Smart Education</strong>
+
+        <div>
+            <p class="max-w-md text-4xl leading-tight font-semibold">
+                See where you stand, and what to study next.
+            </p>
+
+            <svg viewBox="0 0 400 160"
+                 class="mt-10 w-full max-w-md"
+                 role="img"
+                 aria-label="Illustration of rising performance">
+                <path d="M0 40H400M0 90H400M0 140H400"
+                      stroke="#fff" opacity=".15"/>
+                <polyline points="10,135 80,112 150,120 220,80 300,66 388,22"
+                          fill="none" stroke="#A5B4FC" stroke-width="3"/>
+                <g fill="#fff">
+                    <circle cx="10" cy="135" r="5"/>
+                    <circle cx="80" cy="112" r="5"/>
+                    <circle cx="150" cy="120" r="5"/>
+                    <circle cx="220" cy="80" r="5"/>
+                    <circle cx="300" cy="66" r="5"/>
+                    <circle cx="388" cy="22" r="7"/>
+                </g>
+            </svg>
+        </div>
+
+        <p class="text-indigo-200">
+            Performance insight and learning plans in one place.
+        </p>
+    </section>
+
+    <!-- Login panel -->
+    <section class="relative grid place-items-center bg-surface p-6">
+
+        <div class="absolute top-4 right-4">
+            {% include "components/theme_toggle.html" %}
+        </div>
+
+        <form method="post"
+              action="{% url 'accounts:login' %}"
+              class="w-full max-w-sm space-y-5">
+
+            {% csrf_token %}
+
+            {% if redirect_field_value %}
+                <input type="hidden"
+                       name="{{ redirect_field_name }}"
+                       value="{{ redirect_field_value }}">
+            {% endif %}
+
+            <div>
+                <p class="mb-6 font-semibold text-brand lg:hidden">
+                    Smart Education
+                </p>
+
+                <h1>Sign in</h1>
+                <p class="muted mt-1">
+                    Use your institution account.
+                </p>
+            </div>
+
+            {% if form.non_field_errors %}
+                <div class="tone-bad rounded-lg border border-current p-3 text-sm"
+                     role="alert">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Username -->
+            <div>
+                <label for="{{ form.username.id_for_label }}"
+                       class="mb-1 block font-medium">
+                    Username
+                </label>
+
+                {{ form.username }}
+
+                {% for error in form.username.errors %}
+                    <p class="tone-bad mt-1 text-xs" role="alert">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label for="{{ form.password.id_for_label }}"
+                       class="mb-1 block font-medium">
+                    Password
+                </label>
+
+                <div class="flex gap-2">
+                    {{ form.password }}
+
+                    <button type="button"
+                            class="btn btn-ghost w-20"
+                            data-password="{{ form.password.id_for_label }}"
+                            aria-label="Show password">
+                        Show
+                    </button>
+                </div>
+
+                {% for error in form.password.errors %}
+                    <p class="tone-bad mt-1 text-xs" role="alert">
+                        {{ error }}
+                    </p>
+                {% endfor %}
+            </div>
+
+            <!-- Remember me -->
+            <label class="flex items-center gap-2">
+                {{ form.remember }}
+                Remember me
+            </label>
+
+            <button type="submit" class="btn btn-primary w-full">
+                Sign in
+            </button>
+
+        </form>
+    </section>
 </main>
 {% endblock %}

@@ -8,21 +8,27 @@ This is a deadline-driven implementation. Prioritize a complete, testable vertic
 
 ## Milestones
 
+
 ### M0 — Foundation
 
 - [x] Python environment established.
 - [x] Django project initialized.
 - [x] Git repository initialized.
 - [x] Requirements file established.
-- [ ] Documentation baseline committed.
+- [x] Documentation baseline established.
+
+
 
 ### M1 — Application Foundation
 
 - [ ] Django app boundaries established.
 - [ ] Database models defined.
-- [ ] Student and teacher authentication.
-- [ ] Role-based access control.
-- [ ] Shared visual design system.
+- [x] Student and teacher authentication foundation implemented.
+- [x] Role-based workspace access implemented.
+- [x] Shared visual design system.
+- [ ] Authenticated user identity integrated into shared navigation.
+- [ ] Student and teacher dashboard functionality.
+
 
 ### M2 — Academic Functionality
 
@@ -93,4 +99,5 @@ This is a deadline-driven implementation. Prioritize a complete, testable vertic
 
 | Milestone | Completion date | Commit | Status |
 |---|---|---|---|
-| M0 | Pending | Pending | In progress |
+| M0 | 25 December 2026 | 83d9f66, 9e61439 | Complete |
+| M1 | In progress | Pending | In progress |

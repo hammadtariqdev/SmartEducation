@@ -6,11 +6,28 @@ Demonstrate a coherent educational platform with meaningful integration of all s
 
 ## Proposed Demonstration Sequence
 
+
 ### 1. Application and Authentication
 
-- Open the application.
-- Sign in as a student.
-- Show role-specific access and navigation.
+Current implementation:
+
+- Open the Django application.
+- Display the login page.
+- Demonstrate valid student login.
+- Demonstrate invalid credentials being rejected.
+- Demonstrate remember-me session behavior.
+- Demonstrate logout.
+- Explain student, teacher and administrator roles.
+- Demonstrate role-specific workspace access restrictions.
+- Teacher credential-based login integration test added
+
+Demonstration limitations:
+
+- The student dashboard contains illustrative data and must be clearly labeled.
+- Teacher and administrator workspaces are placeholders, not complete workflows.
+
+Do not present placeholder pages as completed functionality.
+
 
 ### 2. Academic Dashboard
 
