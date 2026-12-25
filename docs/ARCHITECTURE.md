@@ -92,6 +92,11 @@ This document describes the intended architecture. Actual module boundaries and 
 - Login protection for authenticated routes.
 - Role-based workspace access restrictions.
 - Separate application administrator role and Django staff privileges.
+- Dynamic authenticated-user identity in shared navigation.
+- Full-name display with username fallback.
+- User initials and role display.
+- Authenticated account menu with username and email.
+- Personalized student dashboard greeting.
 
 ### Current Account Application Structure
 
@@ -100,23 +105,34 @@ This document describes the intended architecture. Actual module boundaries and 
 - `accounts/views.py`: Login, logout and role-specific views.
 - `accounts/urls.py`: Account URL configuration.
 - `accounts/tests/`: Authentication, form, role-access and model tests.
+- `accounts/templatetags/account_tags.py`: Presentation-ready account identity.
+- `accounts/tests/test_account_identity.py`: Identity and logout integration tests.
+###  Verification
 
-### Verification
+The account test suite currently contains 38 passing tests, including
+nine dedicated identity integration tests.
 
-The account test suite currently contains 29 passing tests.
+Coverage includes:
+
+- Authentication and session behavior.
+- Login form validation.
+- Role-based workspace access.
+- User model behavior.
+- Dynamic authenticated-user identity.
+- Sidebar and account-menu rendering.
+- Anonymous-user identity handling.
+- CSRF-protected POST logout.
 
 Run verification using:
 
-`python manage.py test accounts.tests -v 2`
+`python manage.py test accounts -v 2`
 
-Django system checks and Python compilation also pass.
+Django system checks and migration consistency checks also pass.
 
 ### Outstanding Work
 
-- Replace illustrative student dashboard information with real records or an explicit demonstration-data state.
-- Replace hardcoded sidebar and user-menu identities with authenticated user information.
+- Replace illustrative student dashboard information with real academic records or an explicit demonstration-data state.
 - Implement academic data models and workflows.
 - Implement functional teacher and administrator dashboards.
 - Complete application-level permissions for academic records.
-
-This section records implemented functionality, not the completion of the overall intended architecture.
+- Implement student and teacher registration.

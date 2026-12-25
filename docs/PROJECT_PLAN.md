@@ -26,7 +26,7 @@ This is a deadline-driven implementation. Prioritize a complete, testable vertic
 - [x] Student and teacher authentication foundation implemented.
 - [x] Role-based workspace access implemented.
 - [x] Shared visual design system.
-- [ ] Authenticated user identity integrated into shared navigation.
+- [X] Authenticated user identity integrated into shared navigation.
 - [ ] Student and teacher dashboard functionality.
 
 
@@ -101,3 +101,4 @@ This is a deadline-driven implementation. Prioritize a complete, testable vertic
 |---|---|---|---|
 | M0 | 25 December 2026 | 83d9f66, 9e61439 | Complete |
 | M1 | In progress | Pending | In progress |
+| M1 identity integration | 25 December 2026 | Pending | Verified locally; commit pending |

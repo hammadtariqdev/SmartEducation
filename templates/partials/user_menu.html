@@ -1,2 +1,32 @@
-<details data-menu class="relative"><summary aria-label="Account menu"><span class="avatar">AK</span></summary>
-<div class="menu !w-48"><p class="px-3 py-2 font-medium">Ayesha Khan</p><a class="nav-link" href="#">Profile</a><a class="nav-link" href="#">Settings</a><a class="nav-link" href="#">Sign out</a></div></details>
+
+{% load account_tags %}
+
+{% if request.user.is_authenticated %}
+    {% account_identity request.user as identity %}
+
+    <details data-menu class="relative">
+        <summary aria-label="Account menu">
+            <span class="avatar">{{ identity.initials }}</span>
+        </summary>
+
+        <div class="menu !w-56">
+            <div class="border-b border-line px-3 py-2">
+                <p class="font-medium">{{ identity.display_name }}</p>
+                <p class="muted text-xs">{{ identity.role_label }}</p>
+                <p class="muted text-xs">{{ identity.username }}</p>
+                {% if identity.email %}
+                    <p class="muted truncate text-xs">{{ identity.email }}</p>
+                {% endif %}
+            </div>
+
+            <form method="post" action="{% url 'accounts:logout' %}" class="p-1">
+                {% csrf_token %}
+                <button type="submit" class="nav-link w-full text-left">
+                    Sign out
+                </button>
+            </form>
+        </div>
+    </details>
+{% else %}
+    <a href="{% url 'accounts:login' %}" class="nav-link">Sign in</a>
+{% endif %}

@@ -19,7 +19,10 @@ Current implementation:
 - Demonstrate logout.
 - Explain student, teacher and administrator roles.
 - Demonstrate role-specific workspace access restrictions.
-- Teacher credential-based login integration test added
+- Demonstrate authenticated user's name, initials and role in shared navigation.
+- Demonstrate account-menu identity details.
+- Demonstrate personalized student greeting.
+- Demonstrate CSRF-protected POST logout.
 
 Demonstration limitations:
 

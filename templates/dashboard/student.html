@@ -1,10 +1,17 @@
-{% extends "base.html" %}{% load static %}
-{% block title %}Overview | Smart Education{% endblock %}
-{% block content %}
-{# Integration: every value below is illustrative placeholder data. #}
-<div class="border-b border-line pb-5"><p class="badge tone-brand mb-3">Fall semester 2026</p>
-{% include "components/page_header.html" with title="Welcome back, Ayesha" subtitle="Your average is up this month. Physics needs attention next." action="View today’s plan" target="plan-dialog" %}</div>
+{% extends "base.html" %}
+{% load static %}
+{% load account_tags %}
 
+{% block title %}Overview | Smart Education{% endblock %}
+
+{% block content %}
+{% account_identity request.user as identity %}
+
+{# Integration: every value below is illustrative placeholder data. #}
+<div class="border-b border-line pb-5">
+    <p class="badge tone-brand mb-3">Fall semester 2026</p>
+    {% include "components/page_header.html" with title="Welcome back, "|add:identity.display_name subtitle="Your average is up this month. Physics needs attention next." action="View today's plan" target="plan-dialog" %}
+</div>
 <section aria-labelledby="overview-h" class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><h2 id="overview-h" class="sr-only">Performance overview</h2>
 {% include "components/stat_card.html" with label="Overall performance" value="78" unit="%" percent="78" note="Up 4 points since last month" tone="ok" %}
 {% include "components/stat_card.html" with label="Average marks" value="74.5" percent="74" note="Out of 100, across 5 subjects" %}
