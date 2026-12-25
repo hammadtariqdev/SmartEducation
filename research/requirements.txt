@@ -1,0 +1,10 @@
+﻿# Research dependencies for SmartEducation
+numpy
+pandas
+scipy
+matplotlib
+seaborn
+scikit-learn
+jupyterlab
+ipykernel
+nbformat
