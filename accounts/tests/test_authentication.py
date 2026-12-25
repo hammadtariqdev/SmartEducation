@@ -1,8 +1,9 @@
-
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
+
 from accounts.models import User
+
 User = get_user_model()
 
 
@@ -83,9 +84,7 @@ class AuthenticationTests(TestCase):
             },
         )
 
-        self.assertTrue(
-            self.client.session.get_expire_at_browser_close()
-        )
+        self.assertTrue(self.client.session.get_expire_at_browser_close())
 
     def test_remember_me_enabled_uses_fourteen_day_expiry(self):
         self.client.post(
@@ -128,6 +127,7 @@ class AuthenticationTests(TestCase):
             username="teacher_login_test",
             password="TestPassword123!",
             role=User.Role.TEACHER,
+            teacher_status=User.TeacherStatus.APPROVED,
         )
 
         response = self.client.post(
@@ -138,13 +138,14 @@ class AuthenticationTests(TestCase):
             },
         )
 
-        self.assertRedirects(response, reverse("accounts:home"))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response.url, reverse("accounts:home"))
         self.assertEqual(
             int(self.client.session["_auth_user_id"]),
             teacher.pk,
         )
 
-        response = self.client.get(reverse("accounts:home"))
+        response = self.client.get("{}".format(reverse("accounts:home")))
 
         self.assertRedirects(
             response,

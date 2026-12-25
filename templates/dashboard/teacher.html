@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Dashboard | Smart Education{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <div class="border-b border-line pb-5">
+        {% include "components/page_header.html" with title="Teacher Workspace" subtitle="Monitor your subjects, enrolled students and assessments." %}
+    </div>
+
+    <section class="card">
+        <p class="muted text-sm">Your Teacher ID</p>
+        <p class="mt-1 text-lg font-semibold">{{ platform_id }}</p>
+        <p class="muted mt-1 text-sm">
+            Use this ID whenever you sign in.
+        </p>
+    </section>
+
+    <section class="grid gap-4 sm:grid-cols-3">
+        <article class="card">
+            <p class="muted text-sm">Assigned subjects</p>
+            <p class="mt-2 text-3xl font-semibold tabular-nums">{{ subject_count }}</p>
+        </article>
+
+        <article class="card">
+            <p class="muted text-sm">Unique students</p>
+            <p class="mt-2 text-3xl font-semibold tabular-nums">{{ student_count }}</p>
+        </article>
+
+        <article class="card">
+            <p class="muted text-sm">Assessments created</p>
+            <p class="mt-2 text-3xl font-semibold tabular-nums">{{ assessment_count }}</p>
+        </article>
+    </section>
+
+    <section class="card">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h2 class="text-lg font-semibold">My subjects</h2>
+                <p class="muted mt-1">Subjects assigned to your teacher account.</p>
+            </div>
+
+            <a href="{% url 'academics:subject_create' %}" class="btn btn-primary">
+                Create subject
+            </a>
+        </div>
+
+        {% if subjects %}
+            <div class="mt-4 overflow-x-auto">
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Code</th>
+                            <th>Students</th>
+                            <th>Assessments</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for subject in subjects %}
+                            <tr>
+                                <th scope="row">{{ subject.name }}</th>
+                                <td>{{ subject.code }}</td>
+                                <td>{{ subject.student_count }}</td>
+                                <td>{{ subject.assessment_count }}</td>
+                                <td>
+                                    <form
+                                        method="post"
+                                        action="{% url 'academics:subject_deactivate' subject.pk %}"
+                                        onsubmit="return confirm('Deactivate this subject? Its academic records will be preserved.');"
+                                    >
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn">
+                                            Deactivate
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="py-8 text-center">
+                <h3 class="font-medium">No subjects created yet</h3>
+                <p class="muted mt-2 text-sm">
+                    Create your first subject to start managing students and assessments.
+                </p>
+            </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

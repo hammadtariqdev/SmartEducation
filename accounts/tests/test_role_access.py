@@ -1,4 +1,3 @@
-
 from django.contrib.auth import get_user_model
 from django.test import TestCase
 from django.urls import reverse
@@ -19,8 +18,8 @@ class RoleAccessTests(TestCase):
             username="role_teacher",
             password="TestPassword123!",
             role=User.Role.TEACHER,
+            teacher_status=User.TeacherStatus.APPROVED,
         )
-
         # Application administrator, not necessarily Django staff.
         cls.admin = User.objects.create_user(
             username="role_admin",
@@ -45,9 +44,7 @@ class RoleAccessTests(TestCase):
                 response = self.client.get(url)
 
                 self.assertEqual(response.status_code, 302)
-                self.assertTrue(
-                    response.url.startswith(reverse("accounts:login"))
-                )
+                self.assertTrue(response.url.startswith(reverse("accounts:login")))
 
     def test_each_role_can_access_its_own_workspace(self):
         users = {

@@ -4,9 +4,12 @@ from .views import (
     AdminWorkspaceView,
     RoleHomeView,
     StudentDashboardView,
+    TeacherApplicationStatusView,
     TeacherWorkspaceView,
     UserLoginView,
     UserLogoutView,
+    StudentRegistrationView,
+    TeacherRegistrationView,
 )
 
 app_name = "accounts"
@@ -18,4 +21,19 @@ urlpatterns = [
     path("student/", StudentDashboardView.as_view(), name="student_dashboard"),
     path("teacher/", TeacherWorkspaceView.as_view(), name="teacher_workspace"),
     path("administrator/", AdminWorkspaceView.as_view(), name="admin_workspace"),
+    path(
+        "register/student/",
+        StudentRegistrationView.as_view(),
+        name="register_student",
+    ),
+    path(
+        "register/teacher/",
+        TeacherRegistrationView.as_view(),
+        name="register_teacher",
+    ),
+    path(
+        "teacher/application-status/",
+        TeacherApplicationStatusView.as_view(),
+        name="teacher_application_status",
+    ),
 ]

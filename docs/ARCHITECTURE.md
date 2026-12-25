@@ -97,6 +97,14 @@ This document describes the intended architecture. Actual module boundaries and 
 - User initials and role display.
 - Authenticated account menu with username and email.
 - Personalized student dashboard greeting.
+- Separate student and teacher registration.
+- Automatically generated STD- and TCH-prefixed platform login IDs.
+- Personal email addresses retained for account contact and recovery.
+- Student accounts activated immediately after registration.
+- Teacher applications created with pending approval status.
+- Administrator-controlled teacher approval and rejection through Django Admin.
+- Teacher application status page for pending and rejected applications.
+- Server-side restriction of teacher workspace access to approved teachers.
 
 ### Current Account Application Structure
 
@@ -107,27 +115,36 @@ This document describes the intended architecture. Actual module boundaries and 
 - `accounts/tests/`: Authentication, form, role-access and model tests.
 - `accounts/templatetags/account_tags.py`: Presentation-ready account identity.
 - `accounts/tests/test_account_identity.py`: Identity and logout integration tests.
-###  Verification
+- `accounts/admin.py`: Teacher application approval and rejection actions.
+- `accounts/tests/test_registration.py`: Registration and platform ID tests.
+- `accounts/tests/test_teacher_approval.py`: Approval workflow and access restriction tests.
+- `accounts/migrations/`: Teacher approval status and existing-teacher data migration.
 
-The account test suite currently contains 38 passing tests, including
-nine dedicated identity integration tests.
+
+### Verification
+
+The account test suite currently contains 51 passing tests.
 
 Coverage includes:
 
 - Authentication and session behavior.
 - Login form validation.
+- Student and teacher registration.
+- Platform ID generation and role assignment.
+- Duplicate email and password validation.
 - Role-based workspace access.
+- Teacher approval and rejection.
+- Pending and rejected teacher access restrictions.
 - User model behavior.
 - Dynamic authenticated-user identity.
 - Sidebar and account-menu rendering.
-- Anonymous-user identity handling.
 - CSRF-protected POST logout.
 
 Run verification using:
 
 `python manage.py test accounts -v 2`
 
-Django system checks and migration consistency checks also pass.
+Django system checks pass. Migration consistency has not yet been independently verified.
 
 ### Outstanding Work
 

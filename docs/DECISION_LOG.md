@@ -88,3 +88,27 @@ Use the following statuses: Proposed, Accepted, Superseded, Rejected.
 - Provides a maintainable foundation for the project's short academic deadline.
 
 **Verification:** Initial UI baseline integrated. Server-side authentication and functional dashboard integration remain pending.
+
+## DEC-009 — Platform-generated account IDs and teacher approval
+
+**Status:** Accepted
+
+**Decision:**
+
+- Generate unique `STD-` IDs for students and `TCH-` IDs for teachers.
+- Use generated platform IDs as login usernames.
+- Retain personal email addresses for contact and recovery.
+- Activate student accounts immediately after registration.
+- Require administrator approval for newly registered teachers.
+- Manage teacher approval and rejection through Django Admin.
+
+**Reasoning:**
+
+- Avoids requiring users to invent usernames.
+- Provides a consistent platform identity.
+- Prevents unapproved teacher accounts from accessing teacher functionality.
+- Preserves administrator control over teacher access.
+
+**Verification:**
+
+Registration, approval, rejection and access restrictions are covered by automated tests.

@@ -79,21 +79,21 @@
                 </div>
             {% endif %}
 
-            <!-- Username -->
-            <div>
-                <label for="{{ form.username.id_for_label }}"
-                       class="mb-1 block font-medium">
-                    Username
-                </label>
+           <!--username -->
+<div>
+    <label for="{{ form.username.id_for_label }}"
+           class="mb-1 block font-medium">
+        Platform ID
+    </label>
 
-                {{ form.username }}
+    {{ form.username }}
 
-                {% for error in form.username.errors %}
-                    <p class="tone-bad mt-1 text-xs" role="alert">
-                        {{ error }}
-                    </p>
-                {% endfor %}
-            </div>
+    {% for error in form.username.errors %}
+        <p class="tone-bad mt-1 text-xs" role="alert">
+            {{ error }}
+        </p>
+    {% endfor %}
+</div>
 
             <!-- Password -->
             <div>
@@ -129,6 +129,21 @@
             <button type="submit" class="btn btn-primary w-full">
                 Sign in
             </button>
+        <div class="space-y-2 text-center text-sm">
+    <p class="muted">New to Smart Education?</p>
+
+    <a href="{% url 'accounts:register_student' %}"
+       class="font-medium text-brand underline">
+        Register as a student
+    </a>
+
+    <p class="muted">Are you a teacher?</p>
+
+    <a href="{% url 'accounts:register_teacher' %}"
+       class="font-medium text-brand underline">
+        Register as a teacher
+    </a>
+</div>
 
         </form>
     </section>

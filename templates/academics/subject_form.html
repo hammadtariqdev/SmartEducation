@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Create Subject | Smart Education{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl space-y-6">
+    <div>
+        {% include "components/page_header.html" with title="Create a Subject" subtitle="Add a subject to your teaching workspace." %}
+    </div>
+
+    <section class="card">
+        <form method="post" class="space-y-5">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="tone-bad rounded-lg border border-current p-3">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div>
+                <label for="{{ form.name.id_for_label }}" class="mb-2 block text-sm font-medium">
+                    Subject name
+                </label>
+                {{ form.name }}
+                {% for error in form.name.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div>
+                <label for="{{ form.code.id_for_label }}" class="mb-2 block text-sm font-medium">
+                    Subject code
+                </label>
+                {{ form.code }}
+                <p class="muted mt-1 text-sm">
+                    Example: CS101. Codes are automatically converted to uppercase.
+                </p>
+                {% for error in form.code.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div>
+                <label for="{{ form.description.id_for_label }}" class="mb-2 block text-sm font-medium">
+                    Description
+                </label>
+                {{ form.description }}
+                {% for error in form.description.errors %}
+                    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+                <button type="submit" class="btn btn-primary">
+                    Create subject
+                </button>
+
+                <a href="{% url 'accounts:teacher_workspace' %}" class="btn">
+                    Cancel
+                </a>
+            </div>
+        </form>
+    </section>
+</div>
+{% endblock %}

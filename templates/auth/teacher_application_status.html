@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Application | Smart Education{% endblock %}
+
+{% block body %}
+<main class="grid min-h-screen place-items-center bg-surface p-6">
+    <section class="w-full max-w-lg space-y-6 rounded-xl border border-current/10 p-8">
+
+        <div>
+            <h1>Teacher application status</h1>
+
+            <p class="muted mt-2">
+                Your teacher account has been registered.
+            </p>
+        </div>
+
+        <div class="rounded-lg border border-current/10 p-4">
+            <p class="muted text-sm">Your platform ID</p>
+
+            <p class="mt-1 text-xl font-semibold">
+                {{ platform_id }}
+            </p>
+
+            <p class="muted mt-2 text-sm">
+                Keep this ID safe. You will use it to sign in.
+            </p>
+        </div>
+
+        {% if teacher_status == "pending" %}
+            <div class="rounded-lg border border-current/10 p-4">
+                <h2 class="font-semibold">Awaiting administrator approval</h2>
+
+                <p class="muted mt-2 text-sm">
+                    Your application is pending review. Teacher workspace
+                    access will become available after an administrator
+                    approves your account.
+                </p>
+            </div>
+
+        {% elif teacher_status == "rejected" %}
+            <div class="tone-bad rounded-lg border border-current p-4">
+                <h2 class="font-semibold">Application not approved</h2>
+
+                <p class="mt-2 text-sm">
+                    Your teacher application was not approved. Please contact
+                    the platform administrator for further information.
+                </p>
+            </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-primary w-full">
+                Sign out
+            </button>
+        </form>
+
+    </section>
+</main>
+{% endblock %}

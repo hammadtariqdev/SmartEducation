@@ -1,4 +1,3 @@
-
 from django.contrib.auth import get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse
@@ -69,9 +68,7 @@ class AccountIdentityTemplateTests(TestCase):
     def test_sidebar_displays_authenticated_user_identity(self):
         self.client.force_login(self.student)
 
-        response = self.client.get(
-            reverse("accounts:student_dashboard")
-        )
+        response = self.client.get(reverse("accounts:student_dashboard"))
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Hammad Khan")
@@ -81,9 +78,7 @@ class AccountIdentityTemplateTests(TestCase):
     def test_account_menu_displays_user_details(self):
         self.client.force_login(self.student)
 
-        response = self.client.get(
-            reverse("accounts:student_dashboard")
-        )
+        response = self.client.get(reverse("accounts:student_dashboard"))
 
         self.assertContains(response, "Hammad Khan")
         self.assertContains(response, "identity_student")
@@ -92,9 +87,7 @@ class AccountIdentityTemplateTests(TestCase):
     def test_student_dashboard_uses_authenticated_user_name(self):
         self.client.force_login(self.student)
 
-        response = self.client.get(
-            reverse("accounts:student_dashboard")
-        )
+        response = self.client.get(reverse("accounts:student_dashboard"))
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Welcome back, Hammad Khan")
@@ -110,9 +103,7 @@ class AccountIdentityTemplateTests(TestCase):
     def test_logout_form_contains_csrf_token_and_uses_post(self):
         self.client.force_login(self.student)
 
-        response = self.client.get(
-            reverse("accounts:student_dashboard")
-        )
+        response = self.client.get(reverse("accounts:student_dashboard"))
 
         self.assertContains(
             response,
