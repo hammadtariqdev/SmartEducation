@@ -1,3 +1,4 @@
+```html
 {% extends "base.html" %}
 
 {% block title %}Teacher Dashboard | Smart Education{% endblock %}
@@ -49,13 +50,18 @@
         {% if subjects %}
             <div class="mt-4 overflow-x-auto">
                 <table class="tbl">
-                   <th>Subject</th>
-<th>Code</th>
-<th>Students</th>
-<th>Assessments</th>
-<th>Student IDs</th>
-<th>Manage students</th>
-<th>Action</th>
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Code</th>
+                            <th>Students</th>
+                            <th>Assessments</th>
+                            <th>Student IDs</th>
+                            <th>Manage students</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
                     <tbody>
                         {% for subject in subjects %}
                             <tr>
@@ -63,23 +69,28 @@
                                 <td>{{ subject.code }}</td>
                                 <td>{{ subject.student_count }}</td>
                                 <td>{{ subject.assessment_count }}</td>
+
                                 <td>
-    <div class="space-y-1">
-        {% for enrollment in subject.enrollments.all %}
-            <p class="text-sm">{{ enrollment.student.username }}</p>
-        {% empty %}
-            <span class="muted text-sm">No students yet</span>
-        {% endfor %}
-    </div>
-</td>
+                                    <div class="space-y-1">
+                                        {% for enrollment in subject.enrollments.all %}
+                                            <p class="text-sm">
+                                                {{ enrollment.student.username }}
+                                            </p>
+                                        {% empty %}
+                                            <span class="muted text-sm">No students yet</span>
+                                        {% endfor %}
+                                    </div>
+                                </td>
+
                                 <td>
-    <a
-        href="{% url 'academics:subject_enrollment' subject.pk %}"
-        class="btn"
-    >
-        Manage students
-    </a>
-</td>
+                                    <a
+                                        href="{% url 'academics:subject_enrollment' subject.pk %}"
+                                        class="btn"
+                                    >
+                                        Manage students
+                                    </a>
+                                </td>
+
                                 <td>
                                     <form
                                         method="post"
@@ -108,3 +119,4 @@
     </section>
 </div>
 {% endblock %}
+```

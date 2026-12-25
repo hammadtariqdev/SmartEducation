@@ -112,3 +112,21 @@ Use the following statuses: Proposed, Accepted, Superseded, Rejected.
 **Verification:**
 
 Registration, approval, rejection and access restrictions are covered by automated tests.
+
+
+## DEC-010 — Assessment and grading workflow
+
+**Status:** Accepted
+
+**Decision:** Keep assessments and academic records within the academics app.
+Use one academic record per student per assessment, updating existing records
+when grades or feedback change.
+
+**Reasoning:**
+- Reuses the existing academic data model.
+- Prevents duplicate student grades.
+- Keeps teacher assessment management and student results in one domain.
+- Enforces teacher ownership and student enrollment at the application boundary.
+
+**Verification:** Automated tests cover creation, grading, updates, permissions,
+enrollment restrictions, marks validation, and student result privacy.

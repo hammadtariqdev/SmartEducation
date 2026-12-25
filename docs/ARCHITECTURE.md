@@ -79,6 +79,7 @@ This document describes the intended architecture. Actual module boundaries and 
 
 ## 7. Current Implementation Status
 
+
 ### Implemented
 
 - Custom Django user model using `AbstractUser`.
@@ -126,7 +127,28 @@ This document describes the intended architecture. Actual module boundaries and 
 - `accounts/tests/test_teacher_approval.py`: Approval workflow and access restriction tests.
 - `accounts/migrations/`: Teacher approval status and existing-teacher data migration.
 
+### Assessment and Grading Workflow
 
+The academics application supports the assessment lifecycle:
+
+- Approved teachers can create assessments for their own active subjects.
+- Assessments support quizzes, assignments, midterms, and final examinations.
+- Teachers can view enrolled students for an assessment.
+- Teachers can record marks and individual feedback.
+- Existing grades can be updated without creating duplicate records.
+- Students can view assessments belonging to their enrolled subjects.
+- Students can view their own marks and teacher feedback.
+- Ungraded assessments are displayed as pending.
+
+#### Access Control and Data Integrity
+
+- Assessment management is restricted to approved teachers.
+- Teachers can only manage assessments belonging to their own subjects.
+- Grade submission requires an existing student enrollment.
+- Students cannot access teacher grading functionality.
+- Student result queries are restricted to the authenticated student.
+- Marks cannot exceed the assessment's maximum marks.
+- Database uniqueness constraints prevent duplicate student-assessment records.
 ### Verification
 
 The account test suite currently contains 51 passing tests.

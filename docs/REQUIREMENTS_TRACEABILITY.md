@@ -28,7 +28,15 @@ This document maps the official examination brief to implementation and verifica
 | DJ-03 | Student performance dashboard | Academic records and analytics | Performance calculations and dashboard tests | Implemented |
 | DJ-06 | Database and navigation | Django ORM and UI | Enrollment, subject and account tests | Implemented |
 | DJ-04 | Integrate AI capabilities | Django services | Integration tests | Pending |
-| DJ-05 | Assessment and quiz management | Assessments application | Workflow test | Pending |
+| DJ-05 | Assessment and quiz management | Teacher assessment creation, student grading, feedback, and student result views | Automated assessment workflow tests | Implemented | 
+| DJ-07 | Teacher assessment creation | Teachers create assessments for their own active subjects | Assessment creation and ownership tests | Implemented |
+| DJ-08 | Student grading and feedback | Teachers record and update marks and feedback | Grade creation, update, and validation tests | Implemented |
+| DJ-09 | Student assessment results | Students view their enrolled subjects' assessments and their own results | Student privacy and pending assessment tests | Implemented |
+| DJ-10 | Teacher assessment management | Teachers manage assessments belonging to their own subjects | Assessment management tests | Implemented |
+| DJ-11 | Grade submission | Grade submission requires an existing student enrollment | Grade submission tests | Implemented |
+| DJ-12 | Student result queries | Student result queries are restricted to the authenticated student | Student result query tests | Implemented |
+| DJ-13 | Marks validation | Marks cannot exceed the assessment's maximum marks | Marks validation tests | Implemented |
+| DJ-14 | Database uniqueness constraints | Database uniqueness constraints prevent duplicate student-assessment records | Database uniqueness tests | Implemented |
 | DJ-06 | Database and navigation | Django ORM and UI | Application test | Pending |
 | AG-01 | Analyze academic performance | Agent tool | Execution trace | Pending |
 | AG-02 | Identify weak subjects/topics | Weakness analysis tool | Execution trace | Pending |

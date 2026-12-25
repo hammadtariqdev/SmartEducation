@@ -22,21 +22,25 @@ This is a deadline-driven implementation. Prioritize a complete, testable vertic
 ### M1 — Application Foundation
 
 - [ ] Django app boundaries established.
-- [ ] Database models defined.
+- [X] Database models defined.
 - [x] Student and teacher authentication foundation implemented.
 - [x] Role-based workspace access implemented.
 - [x] Shared visual design system.
 - [X] Authenticated user identity integrated into shared navigation.
-- [ ] Student and teacher dashboard functionality.
+- [X] Student and teacher dashboard functionality.
 
 
 ### M2 — Academic Functionality
 
-- [ ] Student academic records.
-- [ ] Assessment management.
-- [ ] Student dashboard.
-- [ ] Teacher dashboard.
-- [ ] Data validation and access controls.
+- [x] Student academic records.
+- [x] Assessment creation and management.
+- [x] Teacher grading and feedback.
+- [x] Student assessment and result views.
+- [x] Student dashboard integration.
+- [x] Teacher dashboard integration.
+- [x] Data validation and access controls.
+
+## Upcoming Priority
 
 ### M3 — EDA and Machine Learning
 

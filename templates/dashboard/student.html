@@ -1,3 +1,4 @@
+```html
 {% extends "base.html" %}
 {% load account_tags %}
 
@@ -7,7 +8,7 @@
 {% account_identity request.user as identity %}
 
 <div class="border-b border-line pb-5">
-{% include "components/page_header.html" with title="Welcome back, "|add:identity.display_name subtitle="Your academic performance and enrolled subjects." %}
+    {% include "components/page_header.html" with title="Welcome back, "|add:identity.display_name subtitle="Your academic performance and enrolled subjects." %}
 </div>
 
 <section class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 mt-5">
@@ -88,8 +89,16 @@
     </section>
 
     <section class="card">
-        <h2 class="text-lg font-semibold">Recent assessment results</h2>
-        <p class="muted mt-1">Your latest recorded marks and feedback.</p>
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+                <h2 class="text-lg font-semibold">Recent assessment results</h2>
+                <p class="muted mt-1">Your latest recorded marks and feedback.</p>
+            </div>
+
+            <a href="{% url 'academics:student_assessments' %}" class="btn btn-primary">
+                View all assessments
+            </a>
+        </div>
 
         {% if recent_records %}
             <div class="mt-4 overflow-x-auto">
@@ -112,6 +121,7 @@
                                 </td>
                                 <td>{{ record.graded_at|date:"d M Y" }}</td>
                             </tr>
+
                             {% if record.feedback %}
                                 <tr>
                                     <td colspan="4" class="muted text-sm">
@@ -134,3 +144,4 @@
     </section>
 </div>
 {% endblock %}
+```
