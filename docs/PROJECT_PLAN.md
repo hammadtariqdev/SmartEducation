@@ -1,108 +1,96 @@
-﻿# Project Plan
+﻿# SmartEducation Project Plan
 
-## Target
+## Project Goal
 
-Final examination demonstration: Sunday, 27 December 2026.
-
-This is a deadline-driven implementation. Prioritize a complete, testable vertical slice before optional functionality.
+Build a Django-based educational platform with student and teacher workflows, academic assessments, data science research, machine learning, deep learning, Generative AI and Agentic AI.
 
 ## Milestones
 
+| Milestone | Work | Status |
+|---|---|---|
+| M0 | Project foundation and environment | Complete |
+| M1 | Accounts, roles and authentication | Complete |
+| M2 | Academic subjects, enrollment, assessments and grading | Complete |
+| M3 | Student performance exploratory data analysis | Complete |
+| M4 | Machine learning grade prediction | In Progress |
+| M5 | Deep learning grade prediction | In Progress |
+| M6 | Generative AI educational features | Pending |
+| M7 | Agentic AI personalized learning workflow | Pending |
+| M8 | Model integration, final testing and demonstration | Pending |
 
-### M0 — Foundation
+## M3: Exploratory Data Analysis
 
-- [x] Python environment established.
-- [x] Django project initialized.
-- [x] Git repository initialized.
-- [x] Requirements file established.
-- [x] Documentation baseline established.
+Completed:
 
+- Selected and documented the UCI Student Performance dataset.
+- Retained the Mathematics and Portuguese source CSV files.
+- Inspected dataset structure, missing values and duplicate records.
+- Analyzed student information, study habits and academic grades.
+- Compared Mathematics and Portuguese grade averages.
+- Documented the findings in the EDA notebook.
 
+## M4: Machine Learning
 
-### M1 — Application Foundation
+Completed:
 
-- [ ] Django app boundaries established.
-- [X] Database models defined.
-- [x] Student and teacher authentication foundation implemented.
-- [x] Role-based workspace access implemented.
-- [x] Shared visual design system.
-- [X] Authenticated user identity integrated into shared navigation.
-- [X] Student and teacher dashboard functionality.
+- Prepared early and later prediction scenarios.
+- Compared Dummy Regressor, Linear Regression and Random Forest.
+- Evaluated models using MAE, RMSE and R².
+- Identified Random Forest as the best-performing tested model.
 
+Remaining:
 
-### M2 — Academic Functionality
+- Implement classification.
+- Add student academic risk identification.
+- Perform cross-validation.
+- Save model artifacts.
+- Integrate prediction inference into Django.
 
-- [x] Student academic records.
-- [x] Assessment creation and management.
-- [x] Teacher grading and feedback.
-- [x] Student assessment and result views.
-- [x] Student dashboard integration.
-- [x] Teacher dashboard integration.
-- [x] Data validation and access controls.
+## M5: Deep Learning
 
-## Upcoming Priority
+Completed:
 
-### M3 — EDA and Machine Learning
+- Implemented a feed-forward neural network using PyTorch.
+- Trained the model for early and later prediction.
+- Evaluated its performance using MAE, RMSE and R².
+- Compared the results with machine learning performance.
 
-- [ ] Dataset provenance documented.
-- [ ] Data quality audit.
-- [ ] EDA notebook.
-- [ ] Preprocessing pipeline.
-- [ ] Academic performance prediction.
-- [ ] Performance classification.
-- [ ] Academic risk identification.
-- [ ] Model evaluation.
-- [ ] Application integration.
+Remaining:
 
-### M4 — Deep Learning
+- Improve and validate the model.
+- Save the trained model.
+- Implement inference.
+- Integrate the model into Django.
 
-- [ ] Educational recognition/classification task selected.
-- [ ] Training and evaluation.
-- [ ] Model artifact saved.
-- [ ] Inference service implemented.
-- [ ] Django integration.
+## M6: Generative AI
 
-### M5 — Generative AI
+Planned:
 
-- [ ] Provider/API integration.
-- [ ] Topic-wise notes.
-- [ ] MCQ and practice question generation.
-- [ ] Concept explanations.
-- [ ] Content summarization.
-- [ ] Educational question answering.
-- [ ] Error handling and configuration.
+- Generate personalized learning material.
+- Provide explanations based on student learning needs.
+- Generate educational recommendations.
 
-### M6 — Agentic AI
+## M7: Agentic AI
 
-- [ ] Student performance analysis tool.
-- [ ] Weakness identification tool.
-- [ ] Learning plan generation tool.
-- [ ] Resource recommendation tool.
-- [ ] Multiple-tool orchestration.
-- [ ] Workflow result persistence.
-- [ ] Demonstrable execution trace.
+Planned:
 
-### M7 — Final Integration
+- Analyze student progress and learning needs.
+- Select suitable learning activities.
+- Coordinate personalized learning steps.
+- Present the resulting learning plan to the student.
 
-- [ ] End-to-end student workflow.
-- [ ] Teacher monitoring workflow.
-- [ ] Automated tests.
-- [ ] Manual acceptance testing.
-- [ ] Documentation review.
-- [ ] Demonstration preparation.
+## M8: Final Integration
 
-## Priority Rules
+Planned:
 
-1. Mandatory rubric coverage comes first.
-2. Integrated functionality comes before optional features.
-3. A smaller verified implementation is better than a larger broken one.
-4. Every model must have an evaluation record.
-5. Every milestone must be reflected in this document.
+- Connect trained models to the Django application.
+- Complete AI feature integration.
+- Verify role-based access and academic workflows.
+- Test the complete student and teacher journeys.
+- Prepare the final project demonstration.
 
-## Milestone Record
+## Progress Record
 
-| Milestone | Completion date | Commit | Status |
-|---|---|---|---|
-| M0 | 25 December 2026 | 83d9f66, 9e61439 | Complete |
-| M1 | In progress | Pending | In progress |
-| M1 identity integration | 25 December 2026 | Pending | Verified locally; commit pending |
+Last updated: 26 December 2026.
+
+The EDA, machine learning and deep learning notebooks have been executed successfully. Application integration and the remaining AI features are still outstanding.

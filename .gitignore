@@ -50,7 +50,3 @@ static/src/*.backup
 # Jupyter temporary files
 .ipynb_checkpoints/
 **/.ipynb_checkpoints/
-
-# Jupyter temporary files
-.ipynb_checkpoints/
-**/.ipynb_checkpoints/

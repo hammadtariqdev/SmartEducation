@@ -1,28 +1,31 @@
 ﻿# Data Flow
 
-## 1. Academic Analytics
+## 1. Academic Analytics and Machine Learning
 
 Academic records
 → Validation
 → Data cleaning
 → Preprocessing
-→ EDA
+→ Exploratory Data Analysis
 → Feature engineering
-→ ML inference
-→ Academic insights
-→ Student and teacher dashboards
+→ ML model inference
+→ Predicted academic performance
+→ Student and teacher insights
+
+The research notebooks currently evaluate early and later final-grade prediction using the UCI Student Performance dataset.
 
 ## 2. Deep Learning
 
-Educational input
+Student academic information
 → Input validation
-→ Preprocessing
-→ Trained DL model
-→ Inference
-→ Predicted class or recognized content
-→ Application result
+→ Feature preprocessing
+→ PyTorch neural network
+→ Grade prediction
+→ Evaluation and interpretation
 
-The specific DL task and dataset must be documented before implementation.
+The current deep-learning experiment uses a feed-forward neural network to predict final student grades in early and later prediction scenarios.
+
+The model has been evaluated in the research notebook but is not yet integrated into Django.
 
 ## 3. Generative AI
 
@@ -56,3 +59,4 @@ The agent must use multiple explicit tools/functions. A single chatbot response 
 - Store model versions and evaluation metadata.
 - Distinguish demonstration records from real records.
 - Apply authorization before retrieving student data.
+- Keep early and later prediction scenarios separate.

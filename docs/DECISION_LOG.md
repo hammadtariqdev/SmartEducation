@@ -51,17 +51,25 @@ Use the following statuses: Proposed, Accepted, Superseded, Rejected.
 
 **Reasoning:** Improves testability, clarity and maintainability.
 
-## DEC-006 — PyTorch for deep learning
-
-**Status:** Proposed
-
-**Decision:** PyTorch is the preferred DL framework, subject to hardware and installation verification.
-
-## DEC-007 — Initial project environment
+## DEC-006 ? PyTorch for deep learning
 
 **Status:** Accepted
 
-**Decision:** Use Python virtual environments and pip on Windows for the W530 development environment.
+**Decision:** Use PyTorch to implement and train a neural network for student performance prediction.
+
+**Reasoning:** PyTorch provides a straightforward way to build and train a neural network for the deep learning component of the assignment.
+
+**Verification:** CPU-based PyTorch installation and the deep learning notebook were successfully tested.
+
+## DEC-007 ? One project-wide Python environment
+
+**Status:** Accepted
+
+**Decision:** Use the existing root `.venv` for Django, research packages, PyTorch and Jupyter.
+
+**Reasoning:** A single environment avoids duplicated dependencies and simplifies project setup.
+
+**Verification:** Research dependencies and CPU PyTorch were installed into the root environment. The separate research virtual environment was removed.
 
 ## Decision Template
 
@@ -129,4 +137,42 @@ when grades or feedback change.
 - Enforces teacher ownership and student enrollment at the application boundary.
 
 **Verification:** Automated tests cover creation, grading, updates, permissions,
-enrollment restrictions, marks validation, and student result privacy.
+enrollment restrictions, marks validation, and student result privacy.# Decision Log
+
+This document records important technical and project decisions.
+
+## DEC-011 ? Keep research inside the main project
+
+**Status:** Accepted
+
+**Decision:** Store datasets, notebooks and research documentation inside `research/`.
+
+**Reasoning:** Academic research and the Django application are parts of the same SmartEducation project.
+
+## DEC-012 ? Use the UCI Student Performance dataset
+
+**Status:** Accepted
+
+**Decision:** Use the UCI Student Performance dataset for exploratory analysis, machine learning and deep learning experiments.
+
+**Reasoning:** It contains student characteristics, study habits and academic grades suitable for investigating student performance.
+
+**Important consideration:** The Mathematics and Portuguese datasets contain overlapping students. They are kept separate in the current experiments rather than treated as independent observations or merged by row position.
+
+## DEC-013 ? Separate early and later grade prediction
+
+**Status:** Accepted
+
+**Decision:** Maintain two prediction scenarios:
+- Early prediction excludes G1 and G2.
+- Later prediction includes G1 and G2.
+
+**Reasoning:** The scenarios represent different points in a student's academic progress and should be evaluated separately.
+
+## DEC-014 ? Validate research models before Django integration
+
+**Status:** Accepted
+
+**Decision:** Complete and evaluate the research notebooks before integrating trained models into Django.
+
+**Reasoning:** This keeps experimentation separate from application functionality and makes model evaluation easier to review.

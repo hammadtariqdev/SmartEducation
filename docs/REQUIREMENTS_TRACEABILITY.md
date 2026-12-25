@@ -1,77 +1,71 @@
-# Requirements Traceability Matrix
+﻿# Requirements Traceability
 
-Source: Final Examination — AI-Powered Smart Education Platform.
+This document tracks assignment requirements against the current SmartEducation implementation.
 
-This document maps the official examination brief to implementation and verification evidence.
+Status meanings:
 
-| ID | Requirement | Planned implementation | Evidence | Status |
-|---|---|---|---|---|
-| EDA-01 | Analyze academic records | EDA notebook | Notebook | Pending |
-| EDA-02 | Study academic relationships | Statistical analysis | Charts and findings | Pending |
-| EDA-03 | Handle missing and duplicate records | Preprocessing pipeline | Tests and audit | Pending |
-| EDA-04 | Statistical analysis | Pandas and NumPy | Notebook | Pending |
-| EDA-05 | Visualizations and patterns | Matplotlib and Seaborn | Figures | Pending |
-| ML-01 | Predict academic performance | Scikit-learn model | Evaluation report | Pending |
-| ML-02 | Classify performance categories | Classification model | Metrics | Pending |
-| ML-03 | Identify academic risk | Risk prediction | Test cases | Pending |
-| ML-04 | Evaluate models | Appropriate metrics | Evaluation report | Pending |
-| DL-01 | Educational recognition/classification | PyTorch model | Model artifact | Pending |
-| DL-02 | Train and evaluate | Training pipeline | Training results | Pending |
-| DL-03 | Integrate trained model | Inference service | Application test | Pending |
-| GEN-01 | Generate study notes | LLM integration | Demonstration | Pending |
-| GEN-02 | Generate MCQs | LLM integration | Demonstration | Pending |
-| GEN-03 | Explain difficult concepts | LLM integration | Demonstration | Pending |
-| GEN-04 | Summarize educational content | LLM integration | Demonstration | Pending |
-| GEN-05 | Answer educational queries | LLM integration | Demonstration | Pending |
-| DJ-01 | Student and teacher authentication | Django accounts | Registration, login, approval, role-access and identity tests | Verified |
-| DJ-02 | Student and teacher dashboards | Django templates | Role-specific dashboard and enrollment tests | Implemented |
-| DJ-03 | Student performance dashboard | Academic records and analytics | Performance calculations and dashboard tests | Implemented |
-| DJ-06 | Database and navigation | Django ORM and UI | Enrollment, subject and account tests | Implemented |
-| DJ-04 | Integrate AI capabilities | Django services | Integration tests | Pending |
-| DJ-05 | Assessment and quiz management | Teacher assessment creation, student grading, feedback, and student result views | Automated assessment workflow tests | Implemented |
-| DJ-07 | Teacher assessment creation | Teachers create assessments for their own active subjects | Assessment creation and ownership tests | Implemented |
-| DJ-08 | Student grading and feedback | Teachers record and update marks and feedback | Grade creation, update, and validation tests | Implemented |
-| DJ-09 | Student assessment results | Students view their enrolled subjects' assessments and their own results | Student privacy and pending assessment tests | Implemented |
-| DJ-10 | Teacher assessment management | Teachers manage assessments belonging to their own subjects | Assessment management tests | Implemented |
-| DJ-11 | Grade submission | Grade submission requires an existing student enrollment | Grade submission tests | Implemented |
-| DJ-12 | Student result queries | Student result queries are restricted to the authenticated student | Student result query tests | Implemented |
-| DJ-13 | Marks validation | Marks cannot exceed the assessment's maximum marks | Marks validation tests | Implemented |
-| DJ-14 | Database uniqueness constraints | Database uniqueness constraints prevent duplicate student-assessment records | Database uniqueness tests | Implemented |
-| DJ-06 | Database and navigation | Django ORM and UI | Application test | Pending |
-| AG-01 | Analyze academic performance | Agent tool | Execution trace | Pending |
-| AG-02 | Identify weak subjects/topics | Weakness analysis tool | Execution trace | Pending |
-| AG-03 | Generate learning roadmap | Planning tool | Generated roadmap | Pending |
-| AG-04 | Recommend resources | Recommendation tool | Recommendation evidence | Pending |
-| AG-05 | Create personalized study plan | Planning workflow | Persisted plan | Pending |
-| AG-06 | Multiple tools/functions | Orchestrated workflow | Tool execution trace | Pending |
-| SUB-01 | Complete source code | Git repository | Repository | Pending |
-| SUB-02 | Jupyter notebook | Notebooks | Notebook files | Pending |
-| SUB-03 | Trained ML/DL models | Model artifacts | Saved artifacts | Pending |
-| SUB-04 | Functional Django app | Django application | Live demonstration | Pending |
-| SUB-05 | GenAI and Agentic AI | AI services | Demonstration | Pending |
-| SUB-06 | Documentation | docs/ | Markdown files | Pending |
-| SUB-07 | Dataset and references | Data documentation | Sources and citations | Pending |
-| SUB-08 | Final demonstration | Demo workflow | Presentation | Pending |
+- **Verified:** Implemented and tested or successfully executed.
+- **Implemented:** Implemented, but further verification is needed.
+- **In Progress:** Partially completed.
+- **Pending:** Not implemented yet.
 
-## Status Definitions
+## Data Science Requirements
 
-- Pending: Not implemented.
-- In Progress: Currently being developed.
-- Implemented: Code exists but is not fully verified.
-- Verified: Tested successfully with recorded evidence.
-- Blocked: Cannot progress due to a documented dependency.
+| ID | Requirement | Status | Evidence |
+|---|---|---|---|
+| EDA-01 | Load and inspect the student dataset | Verified | EDA notebook |
+| EDA-02 | Examine missing values and duplicate records | Verified | EDA notebook |
+| EDA-03 | Explore student characteristics and study habits | Verified | EDA notebook |
+| EDA-04 | Analyze grade distributions and relationships | Verified | EDA notebook |
+| EDA-05 | Compare Mathematics and Portuguese results | Verified | EDA notebook |
+| ML-01 | Predict final student grades using regression | Verified | ML notebook |
+| ML-02 | Classify student academic outcomes | Pending | Not implemented |
+| ML-03 | Identify students at academic risk | Pending | Not implemented |
+| ML-04 | Evaluate regression models using MAE, RMSE and R² | Verified | ML notebook |
+| DL-01 | Build a neural network for grade prediction | Verified | PyTorch notebook |
+| DL-02 | Train and evaluate the neural network | Verified | PyTorch notebook |
+| DL-03 | Integrate deep learning inference into Django | Pending | Not implemented |
+| AI-01 | Generate personalized educational content | Pending | Not implemented |
+| AI-02 | Generate learning recommendations using GenAI | Pending | Not implemented |
+| AG-01 | Analyze student needs through an AI agent | Pending | Not implemented |
+| AG-02 | Execute a personalized learning workflow | Pending | Not implemented |
 
-Do not mark a requirement verified solely because a page, function, or placeholder exists.
+## Django Application Requirements
 
-## Evaluation Weights
+| ID | Requirement | Status | Evidence |
+|---|---|---|---|
+| DJ-01 | Student and teacher registration | Verified | Account tests |
+| DJ-02 | Student and teacher authentication | Implemented | Authentication workflow |
+| DJ-03 | Platform-generated student and teacher IDs | Implemented | Account implementation |
+| DJ-04 | Teacher approval by administrator | Pending | Further end-to-end verification |
+| DJ-05 | Role-based dashboards and access | Verified | Application implementation |
+| DJ-06 | Subject management | Implemented | Academic application |
+| DJ-07 | Student enrollment in subjects | Verified | Enrollment tests |
+| DJ-08 | Teacher access limited to their own subjects | Verified | Academic access controls |
+| DJ-09 | Student access limited to enrolled subjects | Verified | Academic access controls |
+| DJ-10 | Assessment creation | Verified | Assessment workflow |
+| DJ-11 | Assessment grading | Verified | Grading workflow |
+| DJ-12 | Student assessment results | Verified | Student results workflow |
+| DJ-13 | Academic record updates | Verified | Assessment and grading workflow |
+| DJ-14 | Assessment validation and ownership checks | Verified | Academic tests |
 
-| Component | Marks |
-|---|---:|
-| EDA and preprocessing | 10 |
-| Machine Learning | 15 |
-| Deep Learning | 15 |
-| Generative AI | 15 |
-| Django application | 20 |
-| Agentic AI | 15 |
-| Documentation and demonstration | 10 |
-| **Total** | **100** |
+## Research Workspace Requirements
+
+| ID | Requirement | Status | Evidence |
+|---|---|---|---|
+| SUB-01 | Establish a research workspace | Verified | `research/` |
+| SUB-02 | Create and execute research notebooks | Verified | Three notebooks |
+| SUB-03 | Save trained model artifacts | Pending | Not implemented |
+| SUB-04 | Integrate research models into the application | Pending | Not implemented |
+| SUB-05 | Use a documented external dataset | Verified | UCI dataset documentation |
+| SUB-06 | Maintain research documentation | In Progress | Research README |
+| SUB-07 | Retain original dataset files and provenance | Verified | Raw dataset directory |
+| SUB-08 | Complete final AI integration | Pending | Not implemented |
+
+## Important Notes
+
+- Early prediction excludes G1 and G2.
+- Later prediction includes G1 and G2.
+- Regression results are documented in `research/README.md`.
+- The research notebooks use the same project-level Python environment as Django.
+- A completed notebook does not mean its model has been integrated into the Django application.

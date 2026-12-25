@@ -174,9 +174,24 @@ Run verification using:
 
 Django system checks pass. Migration consistency has not yet been independently verified.
 
-### Outstanding Work
+## Research Progress
 
-- Assessment creation and management workflows.
-- Academic grading and feedback workflows.
-- Expanded teacher and administrator analytics.
-- ML, DL, GenAI and Agentic AI implementation and integration.
+The research workspace is maintained in the `research/` directory.
+
+Completed notebooks:
+
+- `01_exploratory_data_analysis.ipynb`: Exploratory analysis of the UCI Student Performance dataset.
+- `02_machine_learning.ipynb`: Early and later final-grade prediction using regression models.
+- `03_deep_learning.ipynb`: Early and later final-grade prediction using a PyTorch neural network.
+
+All three notebooks have been executed successfully. They use the project-wide Python environment. Dataset details, experiment results and limitations are documented in `research/README.md`.
+
+## Outstanding Work
+
+- Complete ML classification and student academic risk identification.
+- Evaluate prediction models with cross-validation.
+- Save trained model artifacts and implement inference.
+- Integrate prediction results into the Django application.
+- Implement Generative AI educational features.
+- Implement Agentic AI learning workflows.
+- Complete final integration and demonstration testing.
