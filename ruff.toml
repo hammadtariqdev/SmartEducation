@@ -9,3 +9,5 @@ line-ending = "lf"
 
 [lint]
 select = ["E", "F", "I"]
+[lint.per-file-ignores]
+"**/migrations/*.py" = ["E501"]

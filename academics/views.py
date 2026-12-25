@@ -1,12 +1,11 @@
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
+from django.db import IntegrityError, transaction
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views import View
-from django.db import IntegrityError, transaction
 
-
-from .forms import SubjectForm, EnrollmentForm
-from .models import Subject, Enrollment
+from .forms import EnrollmentForm, SubjectForm
+from .models import Enrollment, Subject
 
 
 class ApprovedTeacherRequiredMixin(LoginRequiredMixin, UserPassesTestMixin):

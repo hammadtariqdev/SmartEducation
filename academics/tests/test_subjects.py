@@ -1,8 +1,8 @@
 from django.test import TestCase
 from django.urls import reverse
 
-from accounts.models import User
 from academics.models import Subject
+from accounts.models import User
 
 
 class SubjectManagementTests(TestCase):

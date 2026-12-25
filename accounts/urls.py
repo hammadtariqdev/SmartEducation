@@ -4,12 +4,12 @@ from .views import (
     AdminWorkspaceView,
     RoleHomeView,
     StudentDashboardView,
+    StudentRegistrationView,
     TeacherApplicationStatusView,
+    TeacherRegistrationView,
     TeacherWorkspaceView,
     UserLoginView,
     UserLogoutView,
-    StudentRegistrationView,
-    TeacherRegistrationView,
 )
 
 app_name = "accounts"

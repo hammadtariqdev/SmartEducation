@@ -1,16 +1,17 @@
+from decimal import Decimal
+
 from django.contrib.auth import login, logout
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.db import IntegrityError, transaction
+from django.db.models import Count
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic.edit import FormView
-from decimal import Decimal
-
-from django.db.models import Count
 
 from academics.models import AcademicRecord, Assessment, Enrollment, Subject
+
 from .forms import LoginForm, RegistrationForm
 from .models import User, generate_platform_id
 
