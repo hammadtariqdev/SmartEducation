@@ -1,4 +1,3 @@
-
 from unittest.mock import Mock, patch
 
 from django.contrib import admin
@@ -102,9 +101,7 @@ class TeacherWorkspaceApprovalTests(TestCase):
 
         self.client.force_login(teacher)
 
-        response = self.client.get(
-            reverse("accounts:teacher_workspace")
-        )
+        response = self.client.get(reverse("accounts:teacher_workspace"))
 
         self.assertRedirects(
             response,
@@ -120,9 +117,7 @@ class TeacherWorkspaceApprovalTests(TestCase):
             fetch_redirect_response=False,
         )
 
-        response = self.client.get(
-            reverse("accounts:teacher_application_status")
-        )
+        response = self.client.get(reverse("accounts:teacher_application_status"))
 
         self.assertEqual(response.status_code, 200)
 
@@ -136,9 +131,7 @@ class TeacherWorkspaceApprovalTests(TestCase):
 
         self.client.force_login(teacher)
 
-        response = self.client.get(
-            reverse("accounts:teacher_workspace")
-        )
+        response = self.client.get(reverse("accounts:teacher_workspace"))
 
         self.assertRedirects(
             response,
@@ -146,8 +139,6 @@ class TeacherWorkspaceApprovalTests(TestCase):
             fetch_redirect_response=False,
         )
 
-        response = self.client.get(
-            reverse("accounts:teacher_application_status")
-        )
+        response = self.client.get(reverse("accounts:teacher_application_status"))
 
         self.assertEqual(response.status_code, 200)

@@ -120,9 +120,7 @@ class RegistrationTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertFalse(
-            User.objects.filter(email="mismatch@example.com").exists()
-        )
+        self.assertFalse(User.objects.filter(email="mismatch@example.com").exists())
 
     def test_authenticated_user_cannot_access_registration(self):
         existing_user = User.objects.create_user(
@@ -133,9 +131,7 @@ class RegistrationTests(TestCase):
 
         self.client.force_login(existing_user)
 
-        response = self.client.get(
-            reverse("accounts:register_teacher")
-        )
+        response = self.client.get(reverse("accounts:register_teacher"))
 
         self.assertRedirects(
             response,
@@ -145,9 +141,7 @@ class RegistrationTests(TestCase):
         self.assertEqual(User.objects.count(), 1)
 
     def test_registration_page_loads(self):
-        response = self.client.get(
-            reverse("accounts:register_student")
-        )
+        response = self.client.get(reverse("accounts:register_student"))
 
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Create your account")

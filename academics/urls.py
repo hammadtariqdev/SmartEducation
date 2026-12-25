@@ -1,6 +1,10 @@
 from django.urls import path
 
-from .views import SubjectCreateView, SubjectDeactivateView
+from .views import (
+    SubjectCreateView,
+    SubjectDeactivateView,
+    SubjectEnrollmentView,
+)
 
 app_name = "academics"
 
@@ -14,5 +18,10 @@ urlpatterns = [
         "subjects/<int:pk>/deactivate/",
         SubjectDeactivateView.as_view(),
         name="subject_deactivate",
+    ),
+    path(
+        "subjects/<int:pk>/enrollment/",
+        SubjectEnrollmentView.as_view(),
+        name="subject_enrollment",
     ),
 ]

@@ -105,6 +105,12 @@ This document describes the intended architecture. Actual module boundaries and 
 - Administrator-controlled teacher approval and rejection through Django Admin.
 - Teacher application status page for pending and rejected applications.
 - Server-side restriction of teacher workspace access to approved teachers.
+- Teacher-managed student enrollment using generated student platform IDs.
+- Server-side validation of student account type and active status.
+- Subject-owner authorization for enrollment management.
+- Duplicate enrollment prevention using the database unique constraint.
+- Student dashboards displaying only their own active subject enrollments.
+- Teacher dashboards displaying enrolled student IDs for their own subjects.
 
 ### Current Account Application Structure
 
@@ -148,8 +154,7 @@ Django system checks pass. Migration consistency has not yet been independently 
 
 ### Outstanding Work
 
-- Replace illustrative student dashboard information with real academic records or an explicit demonstration-data state.
-- Implement academic data models and workflows.
-- Implement functional teacher and administrator dashboards.
-- Complete application-level permissions for academic records.
-- Implement student and teacher registration.
+- Assessment creation and management workflows.
+- Academic grading and feedback workflows.
+- Expanded teacher and administrator analytics.
+- ML, DL, GenAI and Agentic AI implementation and integration.

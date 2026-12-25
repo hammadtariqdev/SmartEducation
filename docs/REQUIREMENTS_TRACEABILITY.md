@@ -23,9 +23,10 @@ This document maps the official examination brief to implementation and verifica
 | GEN-03 | Explain difficult concepts | LLM integration | Demonstration | Pending |
 | GEN-04 | Summarize educational content | LLM integration | Demonstration | Pending |
 | GEN-05 | Answer educational queries | LLM integration | Demonstration | Pending |
-| DJ-01 | Student and teacher authentication | Django accounts |Registration, login, approval, role-access and identity tests| verified  |
-| DJ-02 | Student and teacher dashboards | Django templates | UI demonstration | Pending |
-| DJ-03 | Student performance dashboard | Analytics application | UI demonstration | Pending |
+| DJ-01 | Student and teacher authentication | Django accounts | Registration, login, approval, role-access and identity tests | Verified |
+| DJ-02 | Student and teacher dashboards | Django templates | Role-specific dashboard and enrollment tests | Implemented |
+| DJ-03 | Student performance dashboard | Academic records and analytics | Performance calculations and dashboard tests | Implemented |
+| DJ-06 | Database and navigation | Django ORM and UI | Enrollment, subject and account tests | Implemented |
 | DJ-04 | Integrate AI capabilities | Django services | Integration tests | Pending |
 | DJ-05 | Assessment and quiz management | Assessments application | Workflow test | Pending |
 | DJ-06 | Database and navigation | Django ORM and UI | Application test | Pending |

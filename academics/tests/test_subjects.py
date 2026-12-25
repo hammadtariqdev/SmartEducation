@@ -149,9 +149,7 @@ class SubjectManagementTests(TestCase):
         self.assertFalse(subject.is_active)
 
         # Deactivation preserves the database record.
-        self.assertTrue(
-            Subject.objects.filter(pk=subject.pk).exists()
-        )
+        self.assertTrue(Subject.objects.filter(pk=subject.pk).exists())
 
     def test_teacher_cannot_deactivate_another_teachers_subject(self):
         subject = Subject.objects.create(
@@ -181,4 +179,3 @@ class SubjectManagementTests(TestCase):
         )
 
         self.assertEqual(response.status_code, 405)
-

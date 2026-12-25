@@ -1,4 +1,3 @@
-
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
@@ -139,9 +138,9 @@ class AcademicRecord(models.Model):
             and self.marks_obtained is not None
             and self.marks_obtained > self.assessment.total_marks
         ):
-            raise ValidationError({
-                "marks_obtained": "Marks obtained cannot exceed total marks."
-            })
+            raise ValidationError(
+                {"marks_obtained": "Marks obtained cannot exceed total marks."}
+            )
 
         if (
             self.assessment_id
@@ -151,9 +150,9 @@ class AcademicRecord(models.Model):
                 subject_id=self.assessment.subject_id,
             ).exists()
         ):
-            raise ValidationError({
-                "student": "This student is not enrolled in the assessment subject."
-            })
+            raise ValidationError(
+                {"student": "This student is not enrolled in the assessment subject."}
+            )
 
     def __str__(self):
         return f"{self.student} - {self.assessment}: {self.marks_obtained}"

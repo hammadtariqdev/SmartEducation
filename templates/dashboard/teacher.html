@@ -49,15 +49,13 @@
         {% if subjects %}
             <div class="mt-4 overflow-x-auto">
                 <table class="tbl">
-                    <thead>
-                        <tr>
-                            <th>Subject</th>
-                            <th>Code</th>
-                            <th>Students</th>
-                            <th>Assessments</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+                   <th>Subject</th>
+<th>Code</th>
+<th>Students</th>
+<th>Assessments</th>
+<th>Student IDs</th>
+<th>Manage students</th>
+<th>Action</th>
                     <tbody>
                         {% for subject in subjects %}
                             <tr>
@@ -65,6 +63,23 @@
                                 <td>{{ subject.code }}</td>
                                 <td>{{ subject.student_count }}</td>
                                 <td>{{ subject.assessment_count }}</td>
+                                <td>
+    <div class="space-y-1">
+        {% for enrollment in subject.enrollments.all %}
+            <p class="text-sm">{{ enrollment.student.username }}</p>
+        {% empty %}
+            <span class="muted text-sm">No students yet</span>
+        {% endfor %}
+    </div>
+</td>
+                                <td>
+    <a
+        href="{% url 'academics:subject_enrollment' subject.pk %}"
+        class="btn"
+    >
+        Manage students
+    </a>
+</td>
                                 <td>
                                     <form
                                         method="post"

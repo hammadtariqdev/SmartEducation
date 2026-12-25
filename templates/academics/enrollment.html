@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Enrollment | Smart Education{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <div class="border-b border-line pb-5">
+        {% include "components/page_header.html" with title="Manage Enrollment" subtitle=subject.code|add:" · "|add:subject.name %}
+    </div>
+
+    <section class="card">
+        <h2 class="text-lg font-semibold">Enroll a student</h2>
+        <p class="muted mt-1 text-sm">
+            Enter the student's platform ID to add them to this subject.
+        </p>
+
+        <form method="post" class="mt-4 space-y-4">
+            {% csrf_token %}
+
+            <div>
+                <label for="{{ form.student_platform_id.id_for_label }}"
+                       class="block text-sm font-medium mb-2">
+                    {{ form.student_platform_id.label }}
+                </label>
+
+                {{ form.student_platform_id }}
+
+                {% for error in form.student_platform_id.errors %}
+                    <p class="text-sm text-red-600 mt-2">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Enroll student
+            </button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2 class="text-lg font-semibold">Enrolled students</h2>
+        <p class="muted mt-1 text-sm">
+            {{ enrollments|length }} student{{ enrollments|length|pluralize }} enrolled.
+        </p>
+
+        {% if enrollments %}
+            <div class="mt-4 overflow-x-auto">
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Platform ID</th>
+                            <th>Enrollment date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for enrollment in enrollments %}
+                            <tr>
+                                <th scope="row">
+                                    {{ enrollment.student.get_full_name|default:enrollment.student.username }}
+                                </th>
+                                <td>{{ enrollment.student.username }}</td>
+                                <td>{{ enrollment.enrolled_at|date:"d M Y" }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="py-8 text-center">
+                <h3 class="font-medium">No students enrolled yet</h3>
+                <p class="muted mt-2 text-sm">
+                    Enrolled students will appear here.
+                </p>
+            </div>
+        {% endif %}
+    </section>
+
+    <a href="{% url 'accounts:teacher_workspace' %}" class="btn">
+        Back to teacher workspace
+    </a>
+
+</div>
+{% endblock %}

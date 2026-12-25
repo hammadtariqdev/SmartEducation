@@ -100,9 +100,7 @@ class StudentDashboardView(LoginRequiredMixin, UserPassesTestMixin, View):
                 }
 
             subject_totals[subject_id]["obtained"] += record.marks_obtained
-            subject_totals[subject_id]["possible"] += (
-                record.assessment.total_marks
-            )
+            subject_totals[subject_id]["possible"] += record.assessment.total_marks
             subject_totals[subject_id]["count"] += 1
 
         subjects = []
@@ -119,11 +117,13 @@ class StudentDashboardView(LoginRequiredMixin, UserPassesTestMixin, View):
                     1,
                 )
 
-            subjects.append({
-                "subject": subject,
-                "percentage": percentage,
-                "assessment_count": totals["count"] if totals else 0,
-            })
+            subjects.append(
+                {
+                    "subject": subject,
+                    "percentage": percentage,
+                    "assessment_count": totals["count"] if totals else 0,
+                }
+            )
 
         total_obtained = sum(
             (record.marks_obtained for record in records),
@@ -142,11 +142,16 @@ class StudentDashboardView(LoginRequiredMixin, UserPassesTestMixin, View):
                 1,
             )
 
-        pending_assessments = Assessment.objects.filter(
-            subject__enrollments__student=student,
-        ).exclude(
-            records__student=student,
-        ).distinct().count()
+        pending_assessments = (
+            Assessment.objects.filter(
+                subject__enrollments__student=student,
+            )
+            .exclude(
+                records__student=student,
+            )
+            .distinct()
+            .count()
+        )
 
         context = {
             "subjects": subjects,
@@ -171,12 +176,16 @@ class TeacherWorkspaceView(LoginRequiredMixin, UserPassesTestMixin, View):
         return super().handle_no_permission()
 
     def get(self, request):
-        subjects = Subject.objects.filter(
-            teacher=request.user,
-            is_active=True,
-        ).annotate(
-            student_count=Count("enrollments", distinct=True),
-            assessment_count=Count("assessments", distinct=True),
+        subjects = (
+            Subject.objects.filter(
+                teacher=request.user,
+                is_active=True,
+            )
+            .annotate(
+                student_count=Count("enrollments", distinct=True),
+                assessment_count=Count("assessments", distinct=True),
+            )
+            .prefetch_related("enrollments__student")
         )
 
         context = {
@@ -186,7 +195,10 @@ class TeacherWorkspaceView(LoginRequiredMixin, UserPassesTestMixin, View):
             "student_count": Enrollment.objects.filter(
                 subject__teacher=request.user,
                 subject__is_active=True,
-            ).values("student_id").distinct().count(),
+            )
+            .values("student_id")
+            .distinct()
+            .count(),
             "assessment_count": Assessment.objects.filter(
                 subject__teacher=request.user,
                 subject__is_active=True,
@@ -194,6 +206,7 @@ class TeacherWorkspaceView(LoginRequiredMixin, UserPassesTestMixin, View):
         }
 
         return render(request, "dashboard/teacher.html", context)
+
 
 class TeacherApplicationStatusView(LoginRequiredMixin, UserPassesTestMixin, View):
     login_url = "accounts:login"
