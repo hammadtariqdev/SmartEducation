@@ -46,3 +46,7 @@ node_modules/
 .ui-v2.1-backup/
 .ui-v2.1-staging/
 static/src/*.backup
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+**/.ipynb_checkpoints/
