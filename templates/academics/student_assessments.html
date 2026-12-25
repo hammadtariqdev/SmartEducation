@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}My Assessments | Smart Education{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="border-b border-line pb-5">
+        {% include "components/page_header.html" with title="My Assessments" subtitle="Assessment progress and results across your enrolled subjects." %}
+    </div>
+
+    <section class="card">
+        {% if assessments %}
+            <div class="overflow-x-auto">
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>Assessment</th>
+                            <th>Subject</th>
+                            <th>Type</th>
+                            <th>Due date</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assessment in assessments %}
+                            <tr>
+                                <th scope="row">{{ assessment.title }}</th>
+                                <td>{{ assessment.subject.code }}</td>
+                                <td>{{ assessment.get_assessment_type_display }}</td>
+                                <td>{{ assessment.due_date|date:"d M Y"|default:"-" }}</td>
+                                <td>
+                                    {% if assessment.student_record %}
+                                        <span class="font-semibold">
+                                            {{ assessment.student_record.marks_obtained }}/{{ assessment.total_marks }}
+                                        </span>
+                                        {% if assessment.student_record.feedback %}
+                                            <p class="muted mt-1 text-sm">
+                                                {{ assessment.student_record.feedback }}
+                                            </p>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="muted">Pending</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="py-8 text-center">
+                <h2 class="font-semibold">No assessments available</h2>
+                <p class="muted mt-2 text-sm">
+                    Assessments for your enrolled subjects will appear here.
+                </p>
+            </div>
+        {% endif %}
+    </section>
+
+    <a href="{% url 'accounts:student_dashboard' %}" class="btn">
+        Back to dashboard
+    </a>
+</div>
+{% endblock %}

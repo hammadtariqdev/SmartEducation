@@ -86,3 +86,57 @@ class EnrollmentForm(forms.Form):
 
         self.student = student
         return platform_id
+
+
+class AssessmentForm(forms.ModelForm):
+    class Meta:
+        from .models import Assessment
+
+        model = Assessment
+        fields = ("title", "assessment_type", "total_marks", "due_date")
+        widgets = {
+            "title": forms.TextInput(
+                attrs={
+                    "class": "field",
+                    "placeholder": "e.g. Introduction to Python Quiz",
+                }
+            ),
+            "assessment_type": forms.Select(attrs={"class": "field"}),
+            "total_marks": forms.NumberInput(
+                attrs={"class": "field", "min": "0.01", "step": "0.01"}
+            ),
+            "due_date": forms.DateInput(attrs={"class": "field", "type": "date"}),
+        }
+
+
+class GradeForm(forms.Form):
+    marks_obtained = forms.DecimalField(
+        min_value=0,
+        max_digits=7,
+        decimal_places=2,
+        widget=forms.NumberInput(attrs={"class": "field", "min": "0", "step": "0.01"}),
+    )
+    feedback = forms.CharField(
+        required=False,
+        widget=forms.Textarea(
+            attrs={
+                "class": "field",
+                "rows": 2,
+                "placeholder": "Optional feedback for the student",
+            }
+        ),
+    )
+
+    def __init__(self, *args, assessment, **kwargs):
+        self.assessment = assessment
+        super().__init__(*args, **kwargs)
+
+    def clean_marks_obtained(self):
+        marks = self.cleaned_data["marks_obtained"]
+
+        if marks > self.assessment.total_marks:
+            raise forms.ValidationError(
+                f"Marks cannot exceed {self.assessment.total_marks}."
+            )
+
+        return marks

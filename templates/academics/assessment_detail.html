@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Grades | Smart Education{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="border-b border-line pb-5">
+        {% include "components/page_header.html" with title=assessment.title subtitle=assessment.subject.code|add:" - "|add:assessment.subject.name %}
+        <p class="muted mt-2 text-sm">
+            {{ assessment.get_assessment_type_display }} |
+            Total marks: {{ assessment.total_marks }}
+        </p>
+    </div>
+
+    <section class="card">
+        <h2 class="text-lg font-semibold">Student grades</h2>
+        <p class="muted mt-1 text-sm">
+            Save or update each enrolled student's grade and feedback.
+        </p>
+
+        {% if enrollments %}
+            <div class="mt-4 space-y-5">
+                {% for enrollment in enrollments %}
+                    <div class="rounded-xl border border-line p-4">
+                        <div class="mb-3">
+                            <h3 class="font-semibold">
+                                {{ enrollment.student.get_full_name|default:enrollment.student.username }}
+                            </h3>
+                            <p class="muted text-sm">
+                                {{ enrollment.student.username }}
+                            </p>
+
+                            {% if enrollment.record %}
+                                <p class="mt-1 text-sm text-green-700">
+                                    Current grade:
+                                    {{ enrollment.record.marks_obtained }}/{{ assessment.total_marks }}
+                                </p>
+                            {% else %}
+                                <p class="muted mt-1 text-sm">Not graded yet</p>
+                            {% endif %}
+                        </div>
+
+                        <form method="post"
+                              action="{% url 'academics:assessment_grade' assessment.pk enrollment.student.pk %}"
+                              class="space-y-3">
+                            {% csrf_token %}
+
+                            <div>
+                                <label class="mb-1 block text-sm font-medium">
+                                    Marks obtained
+                                </label>
+                                {{ enrollment.grade_form.marks_obtained }}
+                            </div>
+
+                            <div>
+                                <label class="mb-1 block text-sm font-medium">
+                                    Feedback
+                                </label>
+                                {{ enrollment.grade_form.feedback }}
+                            </div>
+
+                            <button type="submit" class="btn btn-primary">
+                                Save grade
+                            </button>
+                        </form>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="muted mt-4">
+                No students are enrolled in this subject yet.
+            </p>
+        {% endif %}
+    </section>
+
+    <a href="{% url 'academics:subject_assessments' assessment.subject.pk %}"
+       class="btn">
+        Back to assessments
+    </a>
+</div>
+{% endblock %}

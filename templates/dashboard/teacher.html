@@ -1,4 +1,3 @@
-```html
 {% extends "base.html" %}
 
 {% block title %}Teacher Dashboard | Smart Education{% endblock %}
@@ -56,6 +55,7 @@
                             <th>Code</th>
                             <th>Students</th>
                             <th>Assessments</th>
+                            <th>Manage assessments</th>
                             <th>Student IDs</th>
                             <th>Manage students</th>
                             <th>Action</th>
@@ -69,6 +69,15 @@
                                 <td>{{ subject.code }}</td>
                                 <td>{{ subject.student_count }}</td>
                                 <td>{{ subject.assessment_count }}</td>
+
+                                <td>
+                                    <a
+                                        href="{% url 'academics:subject_assessments' subject.pk %}"
+                                        class="btn"
+                                    >
+                                        Manage assessments
+                                    </a>
+                                </td>
 
                                 <td>
                                     <div class="space-y-1">
@@ -119,4 +128,3 @@
     </section>
 </div>
 {% endblock %}
-```

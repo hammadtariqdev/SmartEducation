@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Assessments | Smart Education{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="border-b border-line pb-5">
+        {% include "components/page_header.html" with title="Assessments" subtitle=subject.code|add:" - "|add:subject.name %}
+    </div>
+
+    <section class="card">
+        <h2 class="text-lg font-semibold">Create assessment</h2>
+
+        <form method="post" class="mt-4 space-y-4">
+            {% csrf_token %}
+
+            {% for field in form %}
+                <div>
+                    <label for="{{ field.id_for_label }}"
+                           class="mb-2 block text-sm font-medium">
+                        {{ field.label }}
+                    </label>
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            {% if form.non_field_errors %}
+                <div class="text-sm text-red-600">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary">
+                Create assessment
+            </button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2 class="text-lg font-semibold">Existing assessments</h2>
+
+        {% if assessments %}
+            <div class="mt-4 overflow-x-auto">
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>Assessment</th>
+                            <th>Type</th>
+                            <th>Total marks</th>
+                            <th>Due date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assessment in assessments %}
+                            <tr>
+                                <th scope="row">{{ assessment.title }}</th>
+                                <td>{{ assessment.get_assessment_type_display }}</td>
+                                <td>{{ assessment.total_marks }}</td>
+                                <td>{{ assessment.due_date|date:"d M Y"|default:"-" }}</td>
+                                <td>
+                                    <a class="btn"
+                                       href="{% url 'academics:assessment_detail' assessment.pk %}">
+                                        Manage grades
+                                    </a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="muted mt-4">No assessments have been created yet.</p>
+        {% endif %}
+    </section>
+
+    <a href="{% url 'accounts:teacher_workspace' %}" class="btn">
+        Back to teacher workspace
+    </a>
+</div>
+{% endblock %}

@@ -1,6 +1,10 @@
 from django.urls import path
 
 from .views import (
+    AssessmentDetailView,
+    AssessmentGradeView,
+    StudentAssessmentListView,
+    SubjectAssessmentView,
     SubjectCreateView,
     SubjectDeactivateView,
     SubjectEnrollmentView,
@@ -23,5 +27,25 @@ urlpatterns = [
         "subjects/<int:pk>/enrollment/",
         SubjectEnrollmentView.as_view(),
         name="subject_enrollment",
+    ),
+    path(
+        "subjects/<int:pk>/assessments/",
+        SubjectAssessmentView.as_view(),
+        name="subject_assessments",
+    ),
+    path(
+        "assessments/<int:pk>/",
+        AssessmentDetailView.as_view(),
+        name="assessment_detail",
+    ),
+    path(
+        "assessments/<int:pk>/students/<int:student_id>/grade/",
+        AssessmentGradeView.as_view(),
+        name="assessment_grade",
+    ),
+    path(
+        "my-assessments/",
+        StudentAssessmentListView.as_view(),
+        name="student_assessments",
     ),
 ]

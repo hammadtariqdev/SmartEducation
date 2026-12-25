@@ -1,4 +1,4 @@
-﻿# Requirements Traceability Matrix
+# Requirements Traceability Matrix
 
 Source: Final Examination — AI-Powered Smart Education Platform.
 
@@ -28,7 +28,7 @@ This document maps the official examination brief to implementation and verifica
 | DJ-03 | Student performance dashboard | Academic records and analytics | Performance calculations and dashboard tests | Implemented |
 | DJ-06 | Database and navigation | Django ORM and UI | Enrollment, subject and account tests | Implemented |
 | DJ-04 | Integrate AI capabilities | Django services | Integration tests | Pending |
-| DJ-05 | Assessment and quiz management | Teacher assessment creation, student grading, feedback, and student result views | Automated assessment workflow tests | Implemented | 
+| DJ-05 | Assessment and quiz management | Teacher assessment creation, student grading, feedback, and student result views | Automated assessment workflow tests | Implemented |
 | DJ-07 | Teacher assessment creation | Teachers create assessments for their own active subjects | Assessment creation and ownership tests | Implemented |
 | DJ-08 | Student grading and feedback | Teachers record and update marks and feedback | Grade creation, update, and validation tests | Implemented |
 | DJ-09 | Student assessment results | Students view their enrolled subjects' assessments and their own results | Student privacy and pending assessment tests | Implemented |
