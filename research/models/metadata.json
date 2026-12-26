@@ -1,0 +1,11 @@
+{
+    "dataset": "UCI Student Performance - Mathematics",
+    "target": "G3 < 10",
+    "models": [
+        "early_random_forest.joblib",
+        "later_random_forest.joblib"
+    ],
+    "model_type": "Random Forest Classifier",
+    "threshold": 10,
+    "note": "Research models; not yet validated for SmartEducation application data."
+}
