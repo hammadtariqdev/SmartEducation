@@ -176,9 +176,22 @@ The academics application provides student-facing Generative AI tools.
 - Study-plan context uses only the student's own recent academic records and pending assessments.
 - Generated content is displayed to the student without modifying grades or official academic records.
 
+### Agentic AI Learning Workflow
+
+The bounded agent workflow is implemented in `academics/agent_services.py`.
+
+- `academics/agent_views.py` handles the student-facing HTTP workflow and role/subject access checks.
+- `academics/agent_services.py` retrieves the student's academic context, requests a structured action plan and validates the proposed actions.
+- The agent can select up to two registered tools: study-plan generation, practice-question generation and topic explanation.
+- The selected tools reuse the existing functions in `academics/ai_services.py`.
+- The agent cannot execute arbitrary code, SQL or unregistered tools.
+- The workflow is request-bounded and does not run an unrestricted autonomous loop.
+- Generated results are displayed to the student but are not saved as official academic records.
+- No database model or migration was required.
+
 ### Verification
 
-The account test suite contains 51 passing tests. The combined `academics` and `accounts` test suites currently contain 106 passing tests.
+The combined `academics` and `accounts` test suites currently contain 125 passing tests.
 
 Coverage includes:
 
@@ -197,9 +210,9 @@ Coverage includes:
 
 Run verification using:
 
-`python manage.py test accounts -v 2`
+`python manage.py test academics accounts --verbosity 1`
 
-Django system checks pass. Migration consistency has not yet been independently verified.
+The latest verification completed with 125 passing tests. Ruff checks and Django system checks also pass. Migration consistency has not yet been independently verified.
 
 ## Research Progress
 
@@ -220,5 +233,7 @@ The classification models use features from the UCI research dataset. The curren
 
 - Evaluate research prediction models with cross-validation.
 - Design and validate a suitable feature mapping before integrating research model inference into Django.
-- Implement Agentic AI learning workflows.
+- Complete cross-validation and validated feature mapping for research model inference.
+- Integrate suitable research model inference into Django where application data supports it.
+- Complete live end-to-end testing of GenAI and Agentic AI with the configured provider.
 - Complete final integration and demonstration testing.

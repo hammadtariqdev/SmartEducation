@@ -27,8 +27,8 @@ Status meanings:
 | DL-03 | Integrate deep learning inference into Django | Pending | Not implemented |
 | AI-01 | Generate personalized educational content | Verified | Groq AI tutor, study plans and practice MCQs; AI service and view tests |
 | AI-02 | Generate learning recommendations using GenAI | Verified | Personalized seven-day study plan using student-specific academic context |
-| AG-01 | Analyze student needs through an AI agent | Pending | Not implemented |
-| AG-02 | Execute a personalized learning workflow | Pending | Not implemented |
+| AG-01 | Analyze student needs through an AI agent | Implemented | Agent service retrieves the student's own academic context and requests a structured action plan; service tests |
+| AG-02 | Execute a personalized learning workflow | Implemented | Validated agent plans execute up to two allowlisted GenAI tools; service and view tests |
 
 ## Django Application Requirements
 
@@ -77,3 +77,7 @@ Status meanings:
 - Student and teacher performance analytics use actual SmartEducation academic records and are integrated into their dashboards.
 - Generative AI tools use Groq to generate topic explanations, personalized study plans and practice MCQs.
 - AI-generated content is advisory, is not persisted as an official academic record, and does not modify grades or assessments.
+- Agentic AI retrieves only the authenticated student's own academic context and permits at most two registered learning tools per request.
+- Agentic AI validates LLM-generated actions against an allowlist; it cannot execute arbitrary code or SQL.
+- Agentic AI results are displayed to the student but are not persisted.
+- AG-01 and AG-02 are implemented and automatically tested; live end-to-end demonstration is still required before marking them Verified.

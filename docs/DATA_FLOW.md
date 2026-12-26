@@ -64,16 +64,22 @@ The API key remains server-side in environment configuration. AI-generated conte
 
 ## 4. Agentic Learning Workflow
 
-Student academic data
-→ Analyze performance
-→ Identify weak subjects/topics
-→ Select appropriate learning resources
-→ Generate a personalized plan
-→ Persist workflow results
-→ Present recommendations
-→ Track progress
+Student submits a learning goal
+-> Authenticate student and validate active subject enrollment
+-> Retrieve the student's own recent results, feedback and pending assessments
+-> Send the goal and academic context to Groq
+-> Receive a structured action plan
+-> Validate the plan, tool names and arguments against the allowlist
+-> Execute up to two registered GenAI tools
+-> Present the summary, selected actions and generated results
 
-The agent must use multiple explicit tools/functions. A single chatbot response is not sufficient.
+Available registered tools:
+
+- `study_plan`: generates a personalized seven-day study plan.
+- `practice_questions`: generates topic-based practice MCQs.
+- `topic_explanation`: generates an explanation at the selected difficulty.
+
+The agent is bounded to one request and at most two tool executions. It reuses existing GenAI services rather than executing arbitrary code or SQL. Results are displayed in the student interface and are not persisted as official academic records. The agent does not change grades or assessments.
 
 ## 5. Data Integrity
 

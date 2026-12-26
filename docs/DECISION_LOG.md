@@ -51,7 +51,7 @@ Use the following statuses: Proposed, Accepted, Superseded, Rejected.
 
 **Reasoning:** Improves testability, clarity and maintainability.
 
-## DEC-006 ? PyTorch for deep learning
+## DEC-006 - PyTorch for deep learning
 
 **Status:** Accepted
 
@@ -61,7 +61,7 @@ Use the following statuses: Proposed, Accepted, Superseded, Rejected.
 
 **Verification:** CPU-based PyTorch installation and the deep learning notebook were successfully tested.
 
-## DEC-007 ? One project-wide Python environment
+## DEC-007 - One project-wide Python environment
 
 **Status:** Accepted
 
@@ -141,7 +141,7 @@ enrollment restrictions, marks validation, and student result privacy.# Decision
 
 This document records important technical and project decisions.
 
-## DEC-011 ? Keep research inside the main project
+## DEC-011 - Keep research inside the main project
 
 **Status:** Accepted
 
@@ -149,7 +149,7 @@ This document records important technical and project decisions.
 
 **Reasoning:** Academic research and the Django application are parts of the same SmartEducation project.
 
-## DEC-012 ? Use the UCI Student Performance dataset
+## DEC-012 - Use the UCI Student Performance dataset
 
 **Status:** Accepted
 
@@ -159,7 +159,7 @@ This document records important technical and project decisions.
 
 **Important consideration:** The Mathematics and Portuguese datasets contain overlapping students. They are kept separate in the current experiments rather than treated as independent observations or merged by row position.
 
-## DEC-013 ? Separate early and later grade prediction
+## DEC-013 - Separate early and later grade prediction
 
 **Status:** Accepted
 
@@ -169,7 +169,7 @@ This document records important technical and project decisions.
 
 **Reasoning:** The scenarios represent different points in a student's academic progress and should be evaluated separately.
 
-## DEC-014 ? Validate research models before Django integration
+## DEC-014 - Validate research models before Django integration
 
 **Status:** Accepted
 
@@ -218,3 +218,34 @@ student-facing educational content generation.
 
 **Verification:** AI service and view tests pass. The combined academics
 and accounts test suite contains 106 passing tests.
+
+## DEC-017 - Bounded Agentic AI tool orchestration
+
+**Date:** 26 December 2026
+
+**Status:** Accepted
+
+**Decision:** Implement Agentic AI as a bounded, student-authorized workflow that can select and execute at most two registered learning tools per request.
+
+**Decision details:**
+- Retrieve only the authenticated student's recent academic context.
+- Ask Groq to produce a structured action plan.
+- Validate the plan and its arguments before executing any action.
+- Restrict execution to the registered study-plan, practice-question and topic-explanation tools.
+- Reuse the existing GenAI service functions for tool execution.
+- Display the summary and tool results in the student interface.
+
+**Reasoning:**
+- Demonstrates agentic planning and actual tool use rather than a single generated chatbot response.
+- Keeps the workflow understandable and suitable for the academic demonstration.
+- Reuses tested GenAI functionality instead of duplicating it.
+
+**Security and limitations:**
+- Maximum of two tool executions per request.
+- No arbitrary Python, SQL or unregistered tool execution.
+- Student role and active subject enrollment are checked.
+- No grade, assessment or official academic record changes.
+- Generated results are not persisted.
+- Live execution requires the configured Groq API key and internet access.
+
+**Verification:** 12 service tests and 7 view tests pass. The combined academics and accounts test suite passes all 125 tests. Live end-to-end demonstration remains part of final verification.

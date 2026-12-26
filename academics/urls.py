@@ -1,5 +1,6 @@
 from django.urls import path
 
+from .agent_views import agent_learning_view
 from .ai_views import ai_learning_view
 from .views import (
     AssessmentDetailView,
@@ -50,4 +51,5 @@ urlpatterns = [
         name="student_assessments",
     ),
     path("ai-learning/", ai_learning_view, name="ai_learning"),
+    path("agent-learning/", agent_learning_view, name="agent_learning"),
 ]

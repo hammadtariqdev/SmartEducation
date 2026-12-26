@@ -15,7 +15,7 @@ Build a Django-based educational platform with student and teacher workflows, ac
 | M4 | Machine learning grade prediction | In Progress |
 | M5 | Deep learning grade prediction | In Progress |
 | M6 | Generative AI educational features | Complete |
-| M7 | Agentic AI personalized learning workflow | Pending |
+| M7 | Agentic AI personalized learning workflow | Complete |
 | M8 | Model integration, final testing and demonstration | Pending |
 
 ## M2: Performance Analytics
@@ -101,12 +101,35 @@ Limitations:
 
 ## M7: Agentic AI
 
-Planned:
+Implemented:
 
-- Analyze student progress and learning needs.
-- Select suitable learning activities.
-- Coordinate personalized learning steps.
-- Present the resulting learning plan to the student.
+- Added a bounded Agentic AI workflow in `academics/agent_services.py`.
+- Retrieves only the authenticated student's recent results, feedback and pending assessments.
+- Uses Groq to create a structured action plan based on the student's learning goal and academic context.
+- Validates the generated plan before execution.
+- Restricts the agent to a maximum of two actions from an explicit allowlist:
+  - Generate a personalized study plan.
+  - Generate practice questions.
+  - Explain a selected topic.
+- Reuses the existing GenAI services to execute the selected actions.
+- Added a student-only interface at `academics/agent-learning/`.
+- Restricts access to active subjects in which the student is enrolled.
+- Displays the agent's summary, selected actions and generated results.
+
+Limitations and safeguards:
+
+- The agent handles one bounded request; it is not an unrestricted autonomous loop.
+- It cannot execute arbitrary Python, SQL or unregistered tools.
+- It does not modify grades, assessments or official academic records.
+- The workflow does not persist generated plans or agent results.
+- Live execution requires a valid Groq API key and internet access.
+
+Verification:
+
+- 12 agent service tests passed.
+- 7 agent view tests passed.
+- The combined academics and accounts test suite passed all 125 tests.
+- Ruff and Django system checks passed.
 
 ## M8: Final Integration
 
@@ -124,4 +147,4 @@ Last updated: 26 December 2026.
 
 The EDA, regression, classification and deep learning research notebooks have been executed. Early and later classification model artifacts have been saved. Student and teacher performance analytics are integrated into Django and verified by the application test suite.
 
-GenAI learning tools are implemented and tested. Research model inference, Agentic AI and final end-to-end integration remain outstanding.
+GenAI learning tools and the bounded Agentic AI workflow are implemented and covered by automated tests. Research model inference, final end-to-end integration and the live demonstration remain outstanding.

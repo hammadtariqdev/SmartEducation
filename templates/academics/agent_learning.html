@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+    <div>
+        <h1 class="text-2xl font-bold">AI Study Agent</h1>
+        <p class="muted mt-1">
+            Describe what you need help with. Your learning agent will
+            analyse your academic progress and select useful learning tools.
+        </p>
+    </div>
+
+    <div class="card">
+        <h2 class="text-lg font-semibold">How the agent works</h2>
+
+        <div class="mt-4 grid gap-3 sm:grid-cols-3">
+            <div class="rounded-lg bg-surface-alt p-4">
+                <h3 class="font-medium">1. Analyse</h3>
+                <p class="muted mt-1 text-sm">
+                    Reviews your recent results, feedback, and pending work
+                    in the selected subject.
+                </p>
+            </div>
+
+            <div class="rounded-lg bg-surface-alt p-4">
+                <h3 class="font-medium">2. Decide</h3>
+                <p class="muted mt-1 text-sm">
+                    Selects up to two suitable learning actions based on
+                    your goal and academic context.
+                </p>
+            </div>
+
+            <div class="rounded-lg bg-surface-alt p-4">
+                <h3 class="font-medium">3. Execute</h3>
+                <p class="muted mt-1 text-sm">
+                    Runs the selected learning tools and presents their
+                    results to you.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {% if error %}
+        <div class="card border border-red-300">
+            <p class="text-red-700">{{ error }}</p>
+        </div>
+    {% endif %}
+
+    {% if subjects %}
+        <div class="card">
+            <h2 class="text-lg font-semibold">Tell your agent what you need</h2>
+            <p class="muted mt-1">
+                Be specific about the topic, your difficulty, or an upcoming
+                assessment.
+            </p>
+
+            <form method="post" class="mt-5 space-y-4">
+                {% csrf_token %}
+
+                <div>
+                    <label for="subject" class="block mb-2 font-medium">
+                        Subject
+                    </label>
+                    <select
+                        id="subject"
+                        name="subject"
+                        class="field w-full"
+                        required
+                    >
+                        <option value="">Choose a subject</option>
+                        {% for subject in subjects %}
+                            <option
+                                value="{{ subject.id }}"
+                                {% if selected_subject_id == subject.id|stringformat:"s" %}selected{% endif %}
+                            >
+                                {{ subject.name }} ({{ subject.code }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="goal" class="block mb-2 font-medium">
+                        Your learning goal
+                    </label>
+                    <textarea
+                        id="goal"
+                        name="goal"
+                        class="field w-full"
+                        rows="4"
+                        maxlength="500"
+                        required
+                        placeholder="For example: I have an upcoming assessment and struggle with linear regression. Help me prepare."
+                    >{{ goal }}</textarea>
+                    <p class="muted mt-1 text-sm">
+                        Describe what you want to learn or improve (maximum
+                        500 characters).
+                    </p>
+                </div>
+
+                <div>
+                    <label for="difficulty" class="block mb-2 font-medium">
+                        Preferred difficulty
+                    </label>
+                    <select
+                        id="difficulty"
+                        name="difficulty"
+                        class="field w-full"
+                    >
+                        <option value="beginner" {% if difficulty == "beginner" %}selected{% endif %}>
+                            Beginner
+                        </option>
+                        <option value="intermediate" {% if difficulty == "intermediate" %}selected{% endif %}>
+                            Intermediate
+                        </option>
+                        <option value="advanced" {% if difficulty == "advanced" %}selected{% endif %}>
+                            Advanced
+                        </option>
+                    </select>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <button type="submit" class="btn btn-primary">
+                        Analyse and create my learning plan
+                    </button>
+                    <a
+                        href="{% url 'accounts:student_dashboard' %}"
+                        class="btn btn-secondary"
+                    >
+                        Back to dashboard
+                    </a>
+                </div>
+            </form>
+        </div>
+    {% else %}
+        <div class="card">
+            <h2 class="font-semibold">No active subjects</h2>
+            <p class="muted mt-2">
+                You need to be enrolled in an active subject before using
+                the AI Study Agent.
+            </p>
+        </div>
+    {% endif %}
+
+    {% if result %}
+        <div class="card space-y-4">
+            <div>
+                <h2 class="text-xl font-semibold">Your agent's analysis</h2>
+                <p class="muted mt-2 whitespace-pre-wrap">{{ result.summary }}</p>
+            </div>
+
+            <div>
+                <h3 class="font-semibold">Actions selected and executed</h3>
+
+                <div class="mt-3 space-y-4">
+                    {% for action in result.actions %}
+                        <section class="rounded-lg border border-line p-4">
+                            <h4 class="font-medium">
+                                {% if action.tool == "study_plan" %}
+                                    Study plan
+                                {% elif action.tool == "practice_questions" %}
+                                    Practice questions
+                                {% elif action.tool == "topic_explanation" %}
+                                    Topic explanation
+                                {% endif %}
+                            </h4>
+
+                            {% if action.topic %}
+                                <p class="muted mt-1 text-sm">
+                                    Topic: {{ action.topic }}
+                                </p>
+                            {% endif %}
+
+                            <div class="mt-3 whitespace-pre-wrap break-words">{{ action.result }}</div>
+                        </section>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

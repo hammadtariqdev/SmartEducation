@@ -61,8 +61,10 @@ Teacher experience:
 
 ### 5. Deep Learning
 
-- Demonstrate the selected educational recognition/classification task.
-- Explain training and evaluation.
+- Present the PyTorch feed-forward neural network notebook.
+- Explain the early and later final-grade prediction scenarios.
+- Show training and evaluation using MAE, RMSE and R-squared.
+- Explain that the research model is not yet integrated into Django.
 
 ### 6. Generative AI
 
@@ -82,15 +84,22 @@ Demonstration notes:
 
 ### 7. Agentic AI
 
-Demonstrate the complete workflow:
+1. Log in using a student account with at least one active subject enrollment.
+2. Open the AI Study Agent from the student dashboard.
+3. Select an enrolled subject and enter a specific learning goal.
+4. Submit the request.
+5. Explain that the agent retrieves the student's own recent academic results, feedback and pending assessments.
+6. Show the structured plan selected by the agent.
+7. Show the actual execution of up to two registered tools, such as a study plan and practice questions.
+8. Review the agent summary and generated results.
 
-1. Analyze academic performance.
-2. Identify weak subjects or topics.
-3. Invoke learning-plan generation.
-4. Recommend suitable resources.
-5. Save and display the resulting plan.
+Demonstration notes:
 
-Show the actual tool execution sequence.
+- The agent uses Groq for planning and existing GenAI services for tool execution.
+- Live execution requires a valid server-side API key and internet access.
+- Automated tests mock the external API and do not replace a live demonstration.
+- The agent is bounded to two allowlisted tool actions per request.
+- Results are displayed but not persisted; grades and assessments are not modified.
 
 ### 8. Teacher Experience
 
