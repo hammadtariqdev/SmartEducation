@@ -56,7 +56,7 @@ Status meanings:
 | ID | Requirement | Status | Evidence |
 |---|---|---|---|
 | SUB-01 | Establish a research workspace | Verified | `research/` |
-| SUB-02 | Create and execute research notebooks | Verified | Three notebooks |
+| SUB-02 | Create and execute research notebooks | Verified | Four notebooks: EDA, ML regression, DL and ML classification |
 | SUB-03 | Save trained model artifacts | Verified | `research/models/` classification artifacts |
 | SUB-04 | Integrate research models into the application | Pending | Application feature mapping and inference not implemented |
 | SUB-05 | Use a documented external dataset | Verified | UCI dataset documentation |

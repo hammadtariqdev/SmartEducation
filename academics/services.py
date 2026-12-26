@@ -77,7 +77,6 @@ def get_student_performance(student):
     pending_assessments = (
         Assessment.objects.filter(
             subject__enrollments__student=student,
-            subject__is_active=True,
         )
         .exclude(records__student=student)
         .distinct()
