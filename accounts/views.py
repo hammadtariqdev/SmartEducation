@@ -1,16 +1,13 @@
-from decimal import Decimal
-
 from django.contrib.auth import login, logout
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.db import IntegrityError, transaction
-from django.db.models import Count
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
 from django.views import View
 from django.views.generic.edit import FormView
 
-from academics.models import AcademicRecord, Assessment, Enrollment, Subject
+from academics.services import get_student_performance, get_teacher_performance
 
 from .forms import LoginForm, RegistrationForm
 from .models import User, generate_platform_id
@@ -73,95 +70,7 @@ class StudentDashboardView(LoginRequiredMixin, UserPassesTestMixin, View):
         return super().handle_no_permission()
 
     def get(self, request):
-        student = request.user
-
-        enrollments = Enrollment.objects.filter(
-            student=student,
-            subject__is_active=True,
-        ).select_related("subject", "subject__teacher")
-
-        records = list(
-            AcademicRecord.objects.filter(
-                student=student,
-            )
-            .select_related("assessment", "assessment__subject")
-            .order_by("-graded_at")
-        )
-
-        subject_totals = {}
-
-        for record in records:
-            subject_id = record.assessment.subject_id
-
-            if subject_id not in subject_totals:
-                subject_totals[subject_id] = {
-                    "obtained": Decimal("0"),
-                    "possible": Decimal("0"),
-                    "count": 0,
-                }
-
-            subject_totals[subject_id]["obtained"] += record.marks_obtained
-            subject_totals[subject_id]["possible"] += record.assessment.total_marks
-            subject_totals[subject_id]["count"] += 1
-
-        subjects = []
-
-        for enrollment in enrollments:
-            subject = enrollment.subject
-            totals = subject_totals.get(subject.id)
-
-            percentage = None
-
-            if totals and totals["possible"] > 0:
-                percentage = round(
-                    float(totals["obtained"] / totals["possible"] * 100),
-                    1,
-                )
-
-            subjects.append(
-                {
-                    "subject": subject,
-                    "percentage": percentage,
-                    "assessment_count": totals["count"] if totals else 0,
-                }
-            )
-
-        total_obtained = sum(
-            (record.marks_obtained for record in records),
-            Decimal("0"),
-        )
-        total_possible = sum(
-            (record.assessment.total_marks for record in records),
-            Decimal("0"),
-        )
-
-        overall_percentage = None
-
-        if total_possible > 0:
-            overall_percentage = round(
-                float(total_obtained / total_possible * 100),
-                1,
-            )
-
-        pending_assessments = (
-            Assessment.objects.filter(
-                subject__enrollments__student=student,
-            )
-            .exclude(
-                records__student=student,
-            )
-            .distinct()
-            .count()
-        )
-
-        context = {
-            "subjects": subjects,
-            "overall_percentage": overall_percentage,
-            "completed_assessments": len(records),
-            "pending_assessments": pending_assessments,
-            "recent_records": records[:8],
-        }
-
+        context = get_student_performance(request.user)
         return render(request, "dashboard/student.html", context)
 
 
@@ -177,34 +86,8 @@ class TeacherWorkspaceView(LoginRequiredMixin, UserPassesTestMixin, View):
         return super().handle_no_permission()
 
     def get(self, request):
-        subjects = (
-            Subject.objects.filter(
-                teacher=request.user,
-                is_active=True,
-            )
-            .annotate(
-                student_count=Count("enrollments", distinct=True),
-                assessment_count=Count("assessments", distinct=True),
-            )
-            .prefetch_related("enrollments__student")
-        )
-
-        context = {
-            "platform_id": request.user.username,
-            "subjects": subjects,
-            "subject_count": subjects.count(),
-            "student_count": Enrollment.objects.filter(
-                subject__teacher=request.user,
-                subject__is_active=True,
-            )
-            .values("student_id")
-            .distinct()
-            .count(),
-            "assessment_count": Assessment.objects.filter(
-                subject__teacher=request.user,
-                subject__is_active=True,
-            ).count(),
-        }
+        context = get_teacher_performance(request.user)
+        context["platform_id"] = request.user.username
 
         return render(request, "dashboard/teacher.html", context)
 

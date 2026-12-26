@@ -19,8 +19,8 @@ Status meanings:
 | EDA-04 | Analyze grade distributions and relationships | Verified | EDA notebook |
 | EDA-05 | Compare Mathematics and Portuguese results | Verified | EDA notebook |
 | ML-01 | Predict final student grades using regression | Verified | ML notebook |
-| ML-02 | Classify student academic outcomes | Pending | Not implemented |
-| ML-03 | Identify students at academic risk | Pending | Not implemented |
+| ML-02 | Classify student academic outcomes | Verified | ML classification notebook |
+| ML-03 | Identify students at academic risk in the research dataset | Verified | ML classification notebook; exploratory threshold G3 < 10 |
 | ML-04 | Evaluate regression models using MAE, RMSE and R² | Verified | ML notebook |
 | DL-01 | Build a neural network for grade prediction | Verified | PyTorch notebook |
 | DL-02 | Train and evaluate the neural network | Verified | PyTorch notebook |
@@ -48,6 +48,8 @@ Status meanings:
 | DJ-12 | Student assessment results | Verified | Student results workflow |
 | DJ-13 | Academic record updates | Verified | Assessment and grading workflow |
 | DJ-14 | Assessment validation and ownership checks | Verified | Academic tests |
+| DJ-15 | Display student academic performance analytics | Verified | Student dashboard and performance service tests |
+| DJ-16 | Display teacher class and subject performance analytics | Verified | Teacher dashboard and performance service tests |
 
 ## Research Workspace Requirements
 
@@ -55,8 +57,8 @@ Status meanings:
 |---|---|---|---|
 | SUB-01 | Establish a research workspace | Verified | `research/` |
 | SUB-02 | Create and execute research notebooks | Verified | Three notebooks |
-| SUB-03 | Save trained model artifacts | Pending | Not implemented |
-| SUB-04 | Integrate research models into the application | Pending | Not implemented |
+| SUB-03 | Save trained model artifacts | Verified | `research/models/` classification artifacts |
+| SUB-04 | Integrate research models into the application | Pending | Application feature mapping and inference not implemented |
 | SUB-05 | Use a documented external dataset | Verified | UCI dataset documentation |
 | SUB-06 | Maintain research documentation | In Progress | Research README |
 | SUB-07 | Retain original dataset files and provenance | Verified | Raw dataset directory |
@@ -66,6 +68,10 @@ Status meanings:
 
 - Early prediction excludes G1 and G2.
 - Later prediction includes G1 and G2.
-- Regression results are documented in `research/README.md`.
+- Regression and classification results are documented in `research/README.md`.
+- Early and later Random Forest classification pipelines and metadata are saved in `research/models/`.
 - The research notebooks use the same project-level Python environment as Django.
-- A completed notebook does not mean its model has been integrated into the Django application.
+- The classification risk threshold G3 < 10 is exploratory, not an official academic policy.
+- The current Django application does not collect all features required by the research classifiers.
+- A completed notebook or saved artifact does not mean its model has been integrated into the Django application.
+- Student and teacher performance analytics use actual SmartEducation academic records and are integrated into their dashboards.

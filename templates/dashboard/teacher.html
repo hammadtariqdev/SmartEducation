@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 
 {% block title %}Teacher Dashboard | Smart Education{% endblock %}
@@ -6,7 +7,7 @@
 <div class="space-y-6">
 
     <div class="border-b border-line pb-5">
-        {% include "components/page_header.html" with title="Teacher Workspace" subtitle="Monitor your subjects, enrolled students and assessments." %}
+        {% include "components/page_header.html" with title="Teacher Workspace" subtitle="Monitor your subjects, enrolled students and academic performance." %}
     </div>
 
     <section class="card">
@@ -17,7 +18,9 @@
         </p>
     </section>
 
-    <section class="grid gap-4 sm:grid-cols-3">
+    <!-- Dashboard summary -->
+    <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
         <article class="card">
             <p class="muted text-sm">Assigned subjects</p>
             <p class="mt-2 text-3xl font-semibold tabular-nums">{{ subject_count }}</p>
@@ -32,8 +35,81 @@
             <p class="muted text-sm">Assessments created</p>
             <p class="mt-2 text-3xl font-semibold tabular-nums">{{ assessment_count }}</p>
         </article>
+
+        <article class="card">
+            <p class="muted text-sm">Overall class performance</p>
+            {% if overall_percentage != None %}
+                <p class="mt-2 text-3xl font-semibold tabular-nums">
+                    {{ overall_percentage }}%
+                </p>
+            {% else %}
+                <p class="mt-2 text-lg font-semibold">No results yet</p>
+            {% endif %}
+        </article>
+
+        <article class="card">
+            <p class="muted text-sm">Graded records</p>
+            <p class="mt-2 text-3xl font-semibold tabular-nums">{{ graded_record_count }}</p>
+        </article>
+
+        <article class="card">
+            <p class="muted text-sm">Students without any results</p>
+            <p class="mt-2 text-3xl font-semibold tabular-nums">
+                {{ students_without_results }}
+            </p>
+        </article>
+
     </section>
 
+    <!-- Subject performance -->
+    <section class="card">
+        <div>
+            <h2 class="text-lg font-semibold">Class Performance Overview</h2>
+            <p class="muted mt-1">
+                Review student results across your active subjects.
+            </p>
+        </div>
+
+        {% if subject_analytics %}
+            <div class="mt-4 overflow-x-auto">
+                <table class="tbl">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Class performance</th>
+                            <th>Graded records</th>
+                            <th>Students without results</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in subject_analytics %}
+                            <tr>
+                                <th scope="row">{{ item.subject.name }}</th>
+
+                                <td>
+                                    {% if item.percentage != None %}
+                                        {{ item.percentage }}%
+                                    {% else %}
+                                        <span class="muted">No results yet</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ item.graded_record_count }}</td>
+                                <td>{{ item.students_without_results }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="muted mt-4 text-sm">
+                Create a subject to start monitoring class performance.
+            </p>
+        {% endif %}
+    </section>
+
+    <!-- Subject management -->
     <section class="card">
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -126,5 +202,6 @@
             </div>
         {% endif %}
     </section>
+
 </div>
 {% endblock %}

@@ -10,13 +10,27 @@ Build a Django-based educational platform with student and teacher workflows, ac
 |---|---|---|
 | M0 | Project foundation and environment | Complete |
 | M1 | Accounts, roles and authentication | Complete |
-| M2 | Academic subjects, enrollment, assessments and grading | Complete |
+| M2 | Academic subjects, enrollment, assessments, grading and performance analytics | Complete |
 | M3 | Student performance exploratory data analysis | Complete |
 | M4 | Machine learning grade prediction | In Progress |
 | M5 | Deep learning grade prediction | In Progress |
 | M6 | Generative AI educational features | Pending |
 | M7 | Agentic AI personalized learning workflow | Pending |
 | M8 | Model integration, final testing and demonstration | Pending |
+
+## M2: Performance Analytics
+
+Completed:
+
+- Centralized student performance calculations in `academics/services.py`.
+- Added weighted overall and subject-level student percentages.
+- Added completed and pending assessment counts.
+- Added recent graded results to student dashboard data.
+- Added teacher class performance and subject-level analytics.
+- Added graded record and students-without-results metrics.
+- Integrated analytics into student and teacher dashboards.
+- Added six performance service tests covering calculations, data isolation and empty states.
+- Verified all 86 application tests, Django checks and Ruff checks.
 
 ## M3: Exploratory Data Analysis
 
@@ -38,13 +52,19 @@ Completed:
 - Evaluated models using MAE, RMSE and R².
 - Identified Random Forest as the best-performing tested model.
 
+Completed:
+
+- Implemented classification experiments using Dummy Classifier, Logistic Regression and Random Forest.
+- Compared early and later academic risk classification scenarios.
+- Evaluated classification using accuracy, precision, recall and F1-score.
+- Saved early and later Random Forest classification pipelines.
+- Saved model metadata and verified the exported artifacts.
+
 Remaining:
 
-- Implement classification.
-- Add student academic risk identification.
 - Perform cross-validation.
-- Save model artifacts.
-- Integrate prediction inference into Django.
+- Design a valid feature mapping between research data and application data.
+- Implement suitable prediction inference in Django after validating the data requirements.
 
 ## M5: Deep Learning
 
@@ -93,4 +113,6 @@ Planned:
 
 Last updated: 26 December 2026.
 
-The EDA, machine learning and deep learning notebooks have been executed successfully. Application integration and the remaining AI features are still outstanding.
+The EDA, regression, classification and deep learning research notebooks have been executed. Early and later classification model artifacts have been saved. Student and teacher performance analytics are integrated into Django and verified by the application test suite.
+
+Research model inference, GenAI, Agentic AI and final end-to-end integration remain outstanding.

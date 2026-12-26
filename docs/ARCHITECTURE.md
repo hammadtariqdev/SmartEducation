@@ -127,6 +127,19 @@ This document describes the intended architecture. Actual module boundaries and 
 - `accounts/tests/test_teacher_approval.py`: Approval workflow and access restriction tests.
 - `accounts/migrations/`: Teacher approval status and existing-teacher data migration.
 
+### Performance Analytics
+
+The academics application provides centralized academic performance calculations through `academics/services.py`.
+
+- `get_student_performance()` calculates a student's overall and subject-level weighted percentages.
+- Student analytics include completed assessments, pending assessments and recent graded records.
+- `get_teacher_performance()` calculates class-level and subject-level performance for a teacher's active subjects.
+- Teacher analytics include enrolled student counts, assessment counts, graded records and students without results.
+- Student and teacher dashboards consume these services instead of containing their own calculation logic.
+- Performance queries are scoped to the relevant student or teacher.
+
+The analytics services are covered by six focused tests for calculations, access isolation and empty states.
+
 ### Assessment and Grading Workflow
 
 The academics application supports the assessment lifecycle:
@@ -151,7 +164,7 @@ The academics application supports the assessment lifecycle:
 - Database uniqueness constraints prevent duplicate student-assessment records.
 ### Verification
 
-The account test suite currently contains 51 passing tests.
+The account test suite contains 51 passing tests. The combined `academics` and `accounts` test suites currently contain 86 passing tests.
 
 Coverage includes:
 
@@ -183,15 +196,16 @@ Completed notebooks:
 - `01_exploratory_data_analysis.ipynb`: Exploratory analysis of the UCI Student Performance dataset.
 - `02_machine_learning.ipynb`: Early and later final-grade prediction using regression models.
 - `03_deep_learning.ipynb`: Early and later final-grade prediction using a PyTorch neural network.
+- `04_ml_classification.ipynb`: Early and later academic risk classification experiments.
 
-All three notebooks have been executed successfully. They use the project-wide Python environment. Dataset details, experiment results and limitations are documented in `research/README.md`.
+All four notebooks have been executed successfully. Early and later Random Forest classification pipelines and their metadata are saved in `research/models/`. They use the project-wide Python environment. Dataset details, experiment results and limitations are documented in `research/README.md`.
+
+The classification models use features from the UCI research dataset. The current Django application does not collect all those features, so these classifiers are not yet used for individual student predictions.
 
 ## Outstanding Work
 
-- Complete ML classification and student academic risk identification.
-- Evaluate prediction models with cross-validation.
-- Save trained model artifacts and implement inference.
-- Integrate prediction results into the Django application.
+- Evaluate research prediction models with cross-validation.
+- Design and validate a suitable feature mapping before integrating research model inference into Django.
 - Implement Generative AI educational features.
 - Implement Agentic AI learning workflows.
 - Complete final integration and demonstration testing.
