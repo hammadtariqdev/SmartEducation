@@ -26,17 +26,26 @@ Current implementation:
 
 Demonstration limitations:
 
-- The student dashboard contains illustrative data and must be clearly labeled.
-- Teacher and administrator workspaces are placeholders, not complete workflows.
+- Student performance analytics use actual SmartEducation academic records.
+- Teacher subject management, enrollment, assessment, grading and performance analytics are implemented.
+- Administrator account approval is managed through Django Admin.
 
 Do not present placeholder pages as completed functionality.
 
 
-### 2. Academic Dashboard
+### 2. Academic Dashboard and Performance Analytics
 
-- Show academic records.
-- Explain visualized performance.
-- Identify strengths and weaknesses.
+Student experience:
+- Show enrolled subjects and academic performance.
+- Explain overall and subject-level weighted percentages.
+- Review completed and pending assessments.
+- Show recent graded results.
+
+Teacher experience:
+- Show active subjects and enrolled student counts.
+- Review class and subject-level performance.
+- Show assessment and grading coverage.
+- Identify students without recorded results.
 
 ### 3. EDA
 
@@ -45,9 +54,10 @@ Do not present placeholder pages as completed functionality.
 
 ### 4. Machine Learning
 
-- Demonstrate academic prediction.
-- Show classification and academic risk.
-- Explain model evaluation metrics.
+- Demonstrate regression and classification using the research dataset.
+- Explain early and later prediction scenarios.
+- Explain model evaluation metrics and classification limitations.
+- Clarify that research classifiers are not yet integrated into individual Django student predictions.
 
 ### 5. Deep Learning
 

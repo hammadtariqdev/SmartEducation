@@ -176,3 +176,22 @@ This document records important technical and project decisions.
 **Decision:** Complete and evaluate the research notebooks before integrating trained models into Django.
 
 **Reasoning:** This keeps experimentation separate from application functionality and makes model evaluation easier to review.
+
+
+## DEC-015 — Centralized academic performance analytics
+
+**Date:** 26 December 2026
+
+**Status:** Accepted
+
+**Decision:** Keep student and teacher performance calculations in
+`academics/services.py` rather than placing calculation logic inside Django views.
+
+**Reasoning:**
+- Keeps dashboard views focused on request handling and presentation.
+- Allows student and teacher analytics to be tested independently.
+- Centralizes weighted percentage and assessment calculations.
+- Supports future integration of validated AI recommendations.
+
+**Verification:** Student and teacher dashboards use the analytics services.
+Six focused performance tests and the combined application test suite passed.
