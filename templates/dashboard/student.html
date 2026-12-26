@@ -38,6 +38,35 @@
     </article>
 </section>
 
+<section class="card mt-5">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+            <h2 class="text-lg font-semibold">AI Learning Assistant</h2>
+            <p class="muted mt-1">
+                Get help understanding topics, plan your study, and practise with MCQs.
+            </p>
+        </div>
+        <a href="{% url 'academics:ai_learning' %}" class="btn btn-primary">
+            Open AI learning tools
+        </a>
+    </div>
+
+    <div class="mt-4 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-lg bg-surface-alt p-4">
+            <h3 class="font-medium">AI Tutor</h3>
+            <p class="muted mt-1 text-sm">Understand difficult topics with explanations and examples.</p>
+        </div>
+        <div class="rounded-lg bg-surface-alt p-4">
+            <h3 class="font-medium">Study Plan</h3>
+            <p class="muted mt-1 text-sm">Get a study plan based on your subject results and pending work.</p>
+        </div>
+        <div class="rounded-lg bg-surface-alt p-4">
+            <h3 class="font-medium">Practice MCQs</h3>
+            <p class="muted mt-1 text-sm">Generate practice questions with answers and explanations.</p>
+        </div>
+    </div>
+</section>
+
 <div class="grid gap-4 xl:grid-cols-2 mt-5">
     <section class="card">
         <h2 class="text-lg font-semibold">My subjects</h2>

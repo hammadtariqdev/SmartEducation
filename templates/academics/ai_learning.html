@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+    <div>
+        <h1 class="text-2xl font-bold">AI Learning Assistant</h1>
+        <p class="muted mt-1">
+            Get explanations, personalized study plans, and practice questions.
+        </p>
+    </div>
+
+    {% if error %}
+        <div class="card border border-red-300">
+            <p class="text-red-700">{{ error }}</p>
+        </div>
+    {% endif %}
+
+    {% if subjects %}
+        <div class="card">
+            <form method="post" class="space-y-4">
+                {% csrf_token %}
+
+                <div>
+                    <label for="subject" class="block mb-2 font-medium">
+                        Subject
+                    </label>
+                    <select id="subject" name="subject" class="field w-full" required>
+                        <option value="">Choose a subject</option>
+                        {% for subject in subjects %}
+                            <option
+                                value="{{ subject.id }}"
+                                {% if selected_subject_id == subject.id|stringformat:"s" %}selected{% endif %}
+                            >
+                                {{ subject.name }} ({{ subject.code }})
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label for="tool" class="block mb-2 font-medium">
+                        AI tool
+                    </label>
+                    <select id="tool" name="tool" class="field w-full">
+                        <option value="explanation" {% if selected_tool == "explanation" %}selected{% endif %}>
+                            Explain a topic
+                        </option>
+                        <option value="study_plan" {% if selected_tool == "study_plan" %}selected{% endif %}>
+                            Create my study plan
+                        </option>
+                        <option value="practice" {% if selected_tool == "practice" %}selected{% endif %}>
+                            Generate practice questions
+                        </option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="topic" class="block mb-2 font-medium">
+                        Topic
+                    </label>
+                    <input
+                        id="topic"
+                        name="topic"
+                        type="text"
+                        class="field w-full"
+                        value="{{ topic }}"
+                        placeholder="For example: Linear Regression"
+                    >
+                    <p class="muted mt-1 text-sm">
+                        Required for explanations and practice questions.
+                    </p>
+                </div>
+
+                <div>
+                    <label for="difficulty" class="block mb-2 font-medium">
+                        Difficulty
+                    </label>
+                    <select id="difficulty" name="difficulty" class="field w-full">
+                        <option value="beginner" {% if difficulty == "beginner" %}selected{% endif %}>Beginner</option>
+                        <option value="intermediate" {% if difficulty == "intermediate" %}selected{% endif %}>Intermediate</option>
+                        <option value="advanced" {% if difficulty == "advanced" %}selected{% endif %}>Advanced</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="question_count" class="block mb-2 font-medium">
+                        Number of practice questions
+                    </label>
+                    <select id="question_count" name="question_count" class="field w-full">
+                        <option value="3" {% if question_count == "3" %}selected{% endif %}>3</option>
+                        <option value="4" {% if question_count == "4" %}selected{% endif %}>4</option>
+                        <option value="5" {% if question_count == "5" %}selected{% endif %}>5</option>
+                        <option value="6" {% if question_count == "6" %}selected{% endif %}>6</option>
+                        <option value="7" {% if question_count == "7" %}selected{% endif %}>7</option>
+                        <option value="8" {% if question_count == "8" %}selected{% endif %}>8</option>
+                        <option value="9" {% if question_count == "9" %}selected{% endif %}>9</option>
+                        <option value="10" {% if question_count == "10" %}selected{% endif %}>10</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-wrap gap-3">
+                    <button type="submit" class="btn btn-primary">
+                        Generate
+                    </button>
+                    <a href="{% url 'accounts:student_dashboard' %}" class="btn btn-secondary">
+                        Back to dashboard
+                    </a>
+                </div>
+            </form>
+        </div>
+    {% else %}
+        <div class="card">
+            <h2 class="font-semibold">No active subjects</h2>
+            <p class="muted mt-2">
+                You need to be enrolled in an active subject before using the AI Learning Assistant.
+            </p>
+        </div>
+    {% endif %}
+
+    {% if result %}
+        <div class="card">
+            <h2 class="text-xl font-semibold mb-3">Generated learning material</h2>
+            <div class="whitespace-pre-wrap break-words">{{ result }}</div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

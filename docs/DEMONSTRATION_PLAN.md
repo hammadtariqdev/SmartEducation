@@ -66,10 +66,19 @@ Teacher experience:
 
 ### 6. Generative AI
 
-- Generate study notes.
-- Generate MCQs.
-- Explain a difficult concept.
-- Summarize educational material.
+1. Log in using a student account.
+2. Open the AI Learning Assistant from the student dashboard.
+3. Select an actively enrolled subject.
+4. Generate a topic explanation and demonstrate the difficulty options.
+5. Generate a personalized seven-day study plan.
+6. Generate practice MCQs with answers and explanations.
+7. Explain how the study plan uses the student's own recent academic results and pending assessments.
+
+Demonstration notes:
+
+- The feature uses the Groq API and requires a valid server-side API key and internet access.
+- Automated tests mock the external API; they do not replace a live API demonstration.
+- Generated content is advisory and does not modify official grades or assessments.
 
 ### 7. Agentic AI
 

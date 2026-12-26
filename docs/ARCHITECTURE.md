@@ -162,9 +162,23 @@ The academics application supports the assessment lifecycle:
 - Student result queries are restricted to the authenticated student.
 - Marks cannot exceed the assessment's maximum marks.
 - Database uniqueness constraints prevent duplicate student-assessment records.
+
+### Generative AI Learning Features
+
+The academics application provides student-facing Generative AI tools.
+
+- `academics/ai_services.py` handles Groq API integration and educational content generation.
+- `academics/ai_views.py` handles HTTP requests, student-role checks and subject authorization.
+- `templates/academics/ai_learning.html` provides the student interface.
+- Groq API credentials and model configuration are loaded from environment variables.
+- Students can generate topic explanations, seven-day study plans and practice MCQs.
+- AI access is restricted to the authenticated student's active enrolled subjects.
+- Study-plan context uses only the student's own recent academic records and pending assessments.
+- Generated content is displayed to the student without modifying grades or official academic records.
+
 ### Verification
 
-The account test suite contains 51 passing tests. The combined `academics` and `accounts` test suites currently contain 86 passing tests.
+The account test suite contains 51 passing tests. The combined `academics` and `accounts` test suites currently contain 106 passing tests.
 
 Coverage includes:
 
@@ -206,6 +220,5 @@ The classification models use features from the UCI research dataset. The curren
 
 - Evaluate research prediction models with cross-validation.
 - Design and validate a suitable feature mapping before integrating research model inference into Django.
-- Implement Generative AI educational features.
 - Implement Agentic AI learning workflows.
 - Complete final integration and demonstration testing.

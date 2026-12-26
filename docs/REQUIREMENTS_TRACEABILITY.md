@@ -25,8 +25,8 @@ Status meanings:
 | DL-01 | Build a neural network for grade prediction | Verified | PyTorch notebook |
 | DL-02 | Train and evaluate the neural network | Verified | PyTorch notebook |
 | DL-03 | Integrate deep learning inference into Django | Pending | Not implemented |
-| AI-01 | Generate personalized educational content | Pending | Not implemented |
-| AI-02 | Generate learning recommendations using GenAI | Pending | Not implemented |
+| AI-01 | Generate personalized educational content | Verified | Groq AI tutor, study plans and practice MCQs; AI service and view tests |
+| AI-02 | Generate learning recommendations using GenAI | Verified | Personalized seven-day study plan using student-specific academic context |
 | AG-01 | Analyze student needs through an AI agent | Pending | Not implemented |
 | AG-02 | Execute a personalized learning workflow | Pending | Not implemented |
 
@@ -75,3 +75,5 @@ Status meanings:
 - The current Django application does not collect all features required by the research classifiers.
 - A completed notebook or saved artifact does not mean its model has been integrated into the Django application.
 - Student and teacher performance analytics use actual SmartEducation academic records and are integrated into their dashboards.
+- Generative AI tools use Groq to generate topic explanations, personalized study plans and practice MCQs.
+- AI-generated content is advisory, is not persisted as an official academic record, and does not modify grades or assessments.

@@ -195,3 +195,26 @@ This document records important technical and project decisions.
 
 **Verification:** Student and teacher dashboards use the analytics services.
 Six focused performance tests and the combined application test suite passed.
+
+## DEC-016 — Groq for Generative AI
+
+**Date:** 26 December 2026
+
+**Status:** Accepted
+
+**Decision:** Use Groq's API with the `openai/gpt-oss-20b` model for
+student-facing educational content generation.
+
+**Reasoning:**
+- Provides an accessible hosted LLM API.
+- Avoids requiring local LLM hardware.
+- Supports explanations, personalized study plans and practice questions.
+- Keeps provider credentials outside source code.
+
+**Security and limitations:**
+- API keys are loaded from environment variables.
+- Student context is restricted to the authenticated student's records.
+- Generated content is advisory and does not modify official academic records.
+
+**Verification:** AI service and view tests pass. The combined academics
+and accounts test suite contains 106 passing tests.

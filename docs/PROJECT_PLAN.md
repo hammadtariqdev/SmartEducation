@@ -14,7 +14,7 @@ Build a Django-based educational platform with student and teacher workflows, ac
 | M3 | Student performance exploratory data analysis | Complete |
 | M4 | Machine learning grade prediction | In Progress |
 | M5 | Deep learning grade prediction | In Progress |
-| M6 | Generative AI educational features | Pending |
+| M6 | Generative AI educational features | Complete |
 | M7 | Agentic AI personalized learning workflow | Pending |
 | M8 | Model integration, final testing and demonstration | Pending |
 
@@ -84,11 +84,20 @@ Remaining:
 
 ## M6: Generative AI
 
-Planned:
+Completed:
 
-- Generate personalized learning material.
-- Provide explanations based on student learning needs.
-- Generate educational recommendations.
+- Integrated Groq API through `academics/ai_services.py`.
+- Added topic explanations with beginner, intermediate and advanced difficulty levels.
+- Generated personalized seven-day study plans using the student's own academic context.
+- Generated practice MCQs with answers and explanations.
+- Restricted AI learning tools to authenticated students enrolled in active subjects.
+- Added service and view tests for AI functionality.
+
+Limitations:
+
+- AI-generated content is advisory.
+- Generated content is not saved as an official academic record.
+- AI tools do not modify grades or assessments.
 
 ## M7: Agentic AI
 
@@ -115,4 +124,4 @@ Last updated: 26 December 2026.
 
 The EDA, regression, classification and deep learning research notebooks have been executed. Early and later classification model artifacts have been saved. Student and teacher performance analytics are integrated into Django and verified by the application test suite.
 
-Research model inference, GenAI, Agentic AI and final end-to-end integration remain outstanding.
+GenAI learning tools are implemented and tested. Research model inference, Agentic AI and final end-to-end integration remain outstanding.

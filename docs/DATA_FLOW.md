@@ -44,14 +44,23 @@ The model has been evaluated in the research notebook but is not yet integrated 
 
 ## 3. Generative AI
 
-Student or teacher request
-→ Authentication and authorization
-→ Context preparation
+Student request
+→ Authentication and student-role validation
+→ Active enrolled subject authorization
+→ Student-specific academic context (where required)
 → Prompt construction
-→ LLM provider
-→ Response validation
+→ Groq configured LLM
+→ Response and error handling
 → Educational output
-→ UI presentation
+→ Student interface
+
+Implemented tools:
+
+- Topic explanations with selectable difficulty.
+- Personalized seven-day study plans using the student's own recent results and pending assessments.
+- Practice MCQs with answers and explanations.
+
+The API key remains server-side in environment configuration. AI-generated content is not persisted as an official academic record and does not update grades or assessments.
 
 ## 4. Agentic Learning Workflow
 
