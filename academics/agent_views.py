@@ -13,16 +13,21 @@ def agent_learning_view(request):
     if request.user.role != request.user.Role.STUDENT:
         return redirect("accounts:home")
 
-    subjects = Subject.objects.filter(
-        enrollments__student=request.user,
-        is_active=True,
-    ).distinct().order_by("name")
+    subjects = (
+        Subject.objects.filter(
+            enrollments__student=request.user,
+            is_active=True,
+        )
+        .distinct()
+        .order_by("name")
+    )
 
     context = {
         "subjects": subjects,
         "selected_subject_id": "",
         "goal": "",
         "difficulty": "beginner",
+        "academic_data_consent": False,
         "result": None,
         "error": None,
     }
@@ -37,6 +42,9 @@ def agent_learning_view(request):
     context["selected_subject_id"] = request.POST.get("subject", "")
     context["goal"] = request.POST.get("goal", "").strip()
     context["difficulty"] = request.POST.get("difficulty", "beginner")
+    context["academic_data_consent"] = (
+        request.POST.get("academic_data_consent") == "yes"
+    )
 
     try:
         try:
@@ -51,6 +59,7 @@ def agent_learning_view(request):
             subject,
             context["goal"],
             context["difficulty"],
+            consent_to_share_academic_data=context["academic_data_consent"],
         )
 
     except AIServiceError as error:

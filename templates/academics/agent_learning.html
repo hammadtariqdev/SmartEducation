@@ -2,11 +2,16 @@
 
 {% block content %}
 <div class="space-y-6">
-    <div>
-        <h1 class="text-2xl font-bold">AI Study Agent</h1>
-        <p class="muted mt-1">
-            Describe what you need help with. Your learning agent will
-            analyse your academic progress and select useful learning tools.
+    <div class="border-b border-line pb-5">
+        {% include "components/page_header.html" with title="AI Study Agent" subtitle="A bounded learning workflow grounded in your own academic context." %}
+    </div>
+
+    <div class="notice border-warn/30 bg-warn/5">
+        <h2 class="font-semibold">Evidence and AI limits</h2>
+        <p class="muted mt-2 text-sm">
+            Subject comparisons are relative and require at least two graded assessments per subject;
+            they are not risk scores. The application has no topic tags, so the agent cannot identify
+            weak topics from these records. Plans and tool outputs are suggestions, not official results.
         </p>
     </div>
 
@@ -14,35 +19,35 @@
         <h2 class="text-lg font-semibold">How the agent works</h2>
 
         <div class="mt-4 grid gap-3 sm:grid-cols-3">
-            <div class="rounded-lg bg-surface-alt p-4">
+            <div class="rounded-lg bg-bg p-4">
                 <h3 class="font-medium">1. Analyse</h3>
                 <p class="muted mt-1 text-sm">
-                    Reviews your recent results, feedback, and pending work
-                    in the selected subject.
+                    Compares your weighted results across enrolled subjects and
+                    reviews recent feedback and pending work.
                 </p>
             </div>
 
-            <div class="rounded-lg bg-surface-alt p-4">
+            <div class="rounded-lg bg-bg p-4">
                 <h3 class="font-medium">2. Decide</h3>
                 <p class="muted mt-1 text-sm">
-                    Selects up to two suitable learning actions based on
-                    your goal and academic context.
+                    Uses your goal and evidence to create a roadmap, study plan,
+                    and resource suggestions.
                 </p>
             </div>
 
-            <div class="rounded-lg bg-surface-alt p-4">
+            <div class="rounded-lg bg-bg p-4">
                 <h3 class="font-medium">3. Execute</h3>
                 <p class="muted mt-1 text-sm">
-                    Runs the selected learning tools and presents their
-                    results to you.
+                    Attempts analysis, a personalized plan, and catalog resources,
+                    plus up to two additional learning tools.
                 </p>
             </div>
         </div>
     </div>
 
     {% if error %}
-        <div class="card border border-red-300">
-            <p class="text-red-700">{{ error }}</p>
+        <div class="notice tone-bad border-bad/30 bg-bad/5" role="alert">
+            <p>{{ error }}</p>
         </div>
     {% endif %}
 
@@ -54,7 +59,12 @@
                 assessment.
             </p>
 
-            <form method="post" class="mt-5 space-y-4">
+            <form
+                method="post"
+                class="mt-5 space-y-4"
+                data-disable-on-submit
+                data-loading-label="Preparing your learning plan…"
+            >
                 {% csrf_token %}
 
                 <div>
@@ -119,16 +129,26 @@
                     </select>
                 </div>
 
+                <div class="notice border-warn/30 bg-warn/5">
+                    <p class="text-sm" id="agent-data-notice">
+                        The Agent sends your learning goal, subject names, weighted results, recent assessment marks and feedback, and pending assessment details to Groq to plan this request. SmartEducation does not save this context or the generated plan as an academic record. Do not include names, student IDs, or other personal identifiers in your goal.
+                    </p>
+                    <label class="mt-3 flex items-start gap-2 text-sm" for="agent_academic_data_consent">
+                        <input id="agent_academic_data_consent"
+                               name="academic_data_consent"
+                               type="checkbox"
+                               value="yes"
+                               aria-describedby="agent-data-notice"
+                               required
+                               {% if academic_data_consent %}checked{% endif %}>
+                        <span>I understand and agree to send this academic context to Groq for this learning request.</span>
+                    </label>
+                </div>
+
                 <div class="flex flex-wrap gap-3">
                     <button type="submit" class="btn btn-primary">
                         Analyse and create my learning plan
                     </button>
-                    <a
-                        href="{% url 'accounts:student_dashboard' %}"
-                        class="btn btn-secondary"
-                    >
-                        Back to dashboard
-                    </a>
                 </div>
             </form>
         </div>
@@ -142,22 +162,41 @@
         </div>
     {% endif %}
 
+    <a
+        href="{% url 'accounts:student_dashboard' %}"
+        class="btn btn-ghost"
+    >
+        Back to dashboard
+    </a>
+
     {% if result %}
-        <div class="card space-y-4">
+        <section class="card space-y-5" aria-live="polite" aria-labelledby="agent-results-heading">
             <div>
-                <h2 class="text-xl font-semibold">Your agent's analysis</h2>
-                <p class="muted mt-2 whitespace-pre-wrap">{{ result.summary }}</p>
+                {% if result.partial %}
+                    <span class="badge tone-warn">Partial workflow</span>
+                {% else %}
+                    <span class="badge tone-ok">Workflow completed</span>
+                {% endif %}
+                <h2 id="agent-results-heading" class="mt-3 text-xl font-semibold">Learning workflow results</h2>
+                <div class="notice mt-4">
+                    <p class="text-sm font-semibold">AI-generated planning summary · review before use</p>
+                    <p class="ai-output muted mt-2">{{ result.summary }}</p>
+                </div>
             </div>
 
             <div>
-                <h3 class="font-semibold">Actions selected and executed</h3>
+                <h3 class="font-semibold">Evidence, plan, resources, and tool results</h3>
 
                 <div class="mt-3 space-y-4">
                     {% for action in result.actions %}
-                        <section class="rounded-lg border border-line p-4">
-                            <h4 class="font-medium">
+                        <section class="rounded-xl border border-line bg-surface p-4">
+                            <h4 class="font-semibold">
                                 {% if action.tool == "study_plan" %}
-                                    Study plan
+                                    Personalized roadmap and Study plan
+                                {% elif action.tool == "performance_analysis" %}
+                                    Academic performance and focus areas
+                                {% elif action.tool == "resource_recommendations" %}
+                                    Study resource recommendations
                                 {% elif action.tool == "practice_questions" %}
                                     Practice questions
                                 {% elif action.tool == "topic_explanation" %}
@@ -165,18 +204,34 @@
                                 {% endif %}
                             </h4>
 
+                            {% if action.status == "unavailable" %}
+                                <span class="badge tone-bad mt-2" role="status">Step unavailable</span>
+                            {% elif action.tool == "performance_analysis" %}
+                                <p class="muted mt-2 text-sm">Calculated from your own academic records; subject comparisons are relative.</p>
+                            {% elif action.tool == "resource_recommendations" %}
+                                <p class="muted mt-2 text-sm">Links come from the application's fixed resource catalog.</p>
+                            {% else %}
+                                <p class="muted mt-2 text-sm">AI-generated suggestion; review before use.</p>
+                            {% endif %}
+
                             {% if action.topic %}
                                 <p class="muted mt-1 text-sm">
                                     Topic: {{ action.topic }}
                                 </p>
                             {% endif %}
 
-                            <div class="mt-3 whitespace-pre-wrap break-words">{{ action.result }}</div>
+                            {% if action.tool == "resource_recommendations" %}
+                                <div class="ai-output mt-3">{{ action.result|urlize }}</div>
+                            {% elif action.status == "unavailable" %}
+                                <div class="ai-output tone-bad mt-3" role="alert">{{ action.result }}</div>
+                            {% else %}
+                                <div class="ai-output mt-3">{{ action.result }}</div>
+                            {% endif %}
                         </section>
                     {% endfor %}
                 </div>
             </div>
-        </div>
+        </section>
     {% endif %}
 </div>
 {% endblock %}

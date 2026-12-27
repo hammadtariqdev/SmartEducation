@@ -87,6 +87,29 @@ class AgentLearningViewTests(TestCase):
         self.assertContains(response, "AI Study Agent")
         self.assertContains(response, "Data Science")
         self.assertNotContains(response, "Mathematics")
+        self.assertContains(response, "data-disable-on-submit")
+        self.assertContains(
+            response,
+            'data-loading-label="Preparing your learning plan…"',
+        )
+        self.assertContains(response, "sends your learning goal")
+
+    @patch("academics.agent_services.analyze_student_performance")
+    def test_agent_requires_academic_data_consent(self, mock_analysis):
+        self.client.force_login(self.student)
+
+        response = self.client.post(
+            self.url,
+            {
+                "subject": str(self.subject.pk),
+                "goal": "Help me prepare.",
+                "difficulty": "beginner",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Confirm sharing your academic details")
+        mock_analysis.assert_not_called()
 
     @patch("academics.agent_views.run_learning_agent")
     def test_student_can_submit_goal_and_see_agent_results(self, mock_agent):
@@ -94,6 +117,11 @@ class AgentLearningViewTests(TestCase):
         mock_agent.return_value = {
             "summary": "Your recent progress suggests more practice is useful.",
             "actions": [
+                {
+                    "tool": "performance_analysis",
+                    "topic": "",
+                    "result": "Data Science is a relative focus area.",
+                },
                 {
                     "tool": "practice_questions",
                     "topic": "Linear Regression",
@@ -104,6 +132,11 @@ class AgentLearningViewTests(TestCase):
                     "topic": "",
                     "result": "Day 1: Review the fundamentals.",
                 },
+                {
+                    "tool": "resource_recommendations",
+                    "topic": "",
+                    "result": "Khan Academy and other resource catalogs.",
+                },
             ],
         }
 
@@ -113,14 +146,17 @@ class AgentLearningViewTests(TestCase):
                 "subject": str(self.subject.pk),
                 "goal": "Help me prepare for my upcoming assessment.",
                 "difficulty": "beginner",
+                "academic_data_consent": "yes",
             },
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Your agent's analysis")
-        self.assertContains(response, "Your recent progress")
+        self.assertContains(response, "Learning workflow results")
+        self.assertContains(response, "AI-generated planning summary")
         self.assertContains(response, "Practice questions")
         self.assertContains(response, "Study plan")
+        self.assertContains(response, "Academic performance and focus areas")
+        self.assertContains(response, "Study resource recommendations")
         self.assertContains(response, "Linear Regression")
 
         mock_agent.assert_called_once_with(
@@ -128,6 +164,7 @@ class AgentLearningViewTests(TestCase):
             self.subject,
             "Help me prepare for my upcoming assessment.",
             "beginner",
+            consent_to_share_academic_data=True,
         )
 
     def test_student_cannot_submit_unenrolled_subject(self):
@@ -157,6 +194,7 @@ class AgentLearningViewTests(TestCase):
                 "subject": str(self.subject.pk),
                 "goal": "Help me prepare.",
                 "difficulty": "beginner",
+                "academic_data_consent": "yes",
             },
         )
 

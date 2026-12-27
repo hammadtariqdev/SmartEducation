@@ -131,6 +131,14 @@ class GradeForm(forms.Form):
         self.assessment = assessment
         super().__init__(*args, **kwargs)
 
+        for field_name, field in self.fields.items():
+            bound_field = self[field_name]
+            if bound_field.errors:
+                field.widget.attrs["aria-invalid"] = "true"
+                field.widget.attrs["aria-describedby"] = (
+                    f"{bound_field.id_for_label}-error"
+                )
+
     def clean_marks_obtained(self):
         marks = self.cleaned_data["marks_obtained"]
 
@@ -140,3 +148,38 @@ class GradeForm(forms.Form):
             )
 
         return marks
+
+
+class TeacherAssessmentDraftForm(forms.Form):
+    DIFFICULTY_CHOICES = (
+        ("beginner", "Beginner"),
+        ("intermediate", "Intermediate"),
+        ("advanced", "Advanced"),
+    )
+    QUESTION_COUNT_CHOICES = tuple((str(count), str(count)) for count in range(3, 11))
+
+    subject = forms.ModelChoiceField(
+        queryset=Subject.objects.none(),
+        widget=forms.Select(attrs={"class": "field w-full"}),
+    )
+    topic = forms.CharField(
+        max_length=120,
+        widget=forms.TextInput(attrs={"class": "field w-full", "autocomplete": "off"}),
+    )
+    difficulty = forms.ChoiceField(
+        choices=DIFFICULTY_CHOICES,
+        widget=forms.Select(attrs={"class": "field w-full"}),
+    )
+    question_count = forms.ChoiceField(
+        choices=QUESTION_COUNT_CHOICES,
+        initial="5",
+        label="Number of draft questions",
+        widget=forms.Select(attrs={"class": "field w-full"}),
+    )
+
+    def __init__(self, *args, teacher, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["subject"].queryset = Subject.objects.filter(
+            teacher=teacher,
+            is_active=True,
+        ).order_by("name")

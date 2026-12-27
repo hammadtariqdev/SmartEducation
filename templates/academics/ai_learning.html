@@ -2,22 +2,116 @@
 
 {% block content %}
 <div class="space-y-6">
-    <div>
-        <h1 class="text-2xl font-bold">AI Learning Assistant</h1>
-        <p class="muted mt-1">
-            Get explanations, personalized study plans, and practice questions.
-        </p>
+    <div class="border-b border-line pb-5">
+        {% if is_teacher %}
+            {% include "components/page_header.html" with title="AI Assessment Draft Assistant" subtitle="Create a review-only question draft for one of your subjects." %}
+        {% else %}
+            {% include "components/page_header.html" with title="AI Learning Assistant" subtitle="Explore topics, create study materials, and ask educational questions." %}
+        {% endif %}
     </div>
 
+    {% if not is_teacher %}
+        <div class="notice">
+            AI-generated material can be inaccurate; review it before relying on it.
+            Topics, questions, and submitted study text are sent to Groq for the request.
+            Do not include names, student IDs, or confidential information.
+            Academic results are used only for the study-plan tool after explicit consent.
+        </div>
+    {% endif %}
+
+    {% if is_teacher %}
+        <div class="notice border-warn/30 bg-warn/5">
+            <h2 class="font-semibold">Teacher-reviewed draft only</h2>
+            <p class="muted mt-2">
+                Generated questions may be inaccurate or outside your curriculum.
+                Review every question and answer before using it. This draft is
+                not an official assessment and is not saved to academic records.
+            </p>
+            <p class="muted mt-2 text-sm">
+                The selected subject and topic are sent to Groq for this request; no student results are included. Do not enter student names, IDs, or confidential information.
+            </p>
+        </div>
+
+        {% if error %}
+            <div class="notice tone-bad border-bad/30 bg-bad/5" role="alert">
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+
+        {% if subjects %}
+            <div class="card">
+                <form
+                    method="post"
+                    class="space-y-4"
+                    data-disable-on-submit
+                    data-loading-label="Generating draft questions…"
+                >
+                    {% csrf_token %}
+                    {% for field in form %}
+                        <div>
+                            <label for="{{ field.id_for_label }}" class="mb-2 block font-medium">
+                                {{ field.label }}
+                            </label>
+                            {{ field }}
+                            {% for field_error in field.errors %}
+                                <p class="tone-bad mt-1 text-sm" role="alert">
+                                    {{ field_error }}
+                                </p>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary">
+                        Generate draft questions
+                    </button>
+                </form>
+            </div>
+        {% else %}
+            <div class="card">
+                <h2 class="font-semibold">No active subjects</h2>
+                <p class="muted mt-2">
+                    Create an active subject before generating a teacher assessment draft.
+                </p>
+                <a href="{% url 'academics:subject_create' %}" class="btn btn-primary mt-4">
+                    Create a subject
+                </a>
+            </div>
+        {% endif %}
+
+        {% if result %}
+            <section class="card" aria-live="polite" aria-labelledby="teacher-draft-heading">
+                <span class="badge tone-warn">AI draft · review before use</span>
+                <h2 id="teacher-draft-heading" class="mt-3 text-xl font-semibold">Draft questions for your review</h2>
+                <div class="ai-output mt-3">{{ result }}</div>
+                {% if selected_subject %}
+                    <a
+                        href="{% url 'academics:subject_assessments' selected_subject.pk %}"
+                        class="btn btn-ghost mt-4"
+                    >
+                        Open this subject's assessment management
+                    </a>
+                {% endif %}
+            </section>
+        {% endif %}
+
+        <a href="{% url 'accounts:teacher_workspace' %}" class="btn btn-ghost">
+            Back to teacher workspace
+        </a>
+    {% else %}
     {% if error %}
-        <div class="card border border-red-300">
-            <p class="text-red-700">{{ error }}</p>
+        <div class="notice tone-bad border-bad/30 bg-bad/5" role="alert">
+            <p>{{ error }}</p>
         </div>
     {% endif %}
 
     {% if subjects %}
         <div class="card">
-            <form method="post" class="space-y-4">
+            <form
+                method="post"
+                class="space-y-4"
+                data-ai-tool-form
+                data-disable-on-submit
+                data-loading-label="Generating learning material…"
+            >
                 {% csrf_token %}
 
                 <div>
@@ -41,48 +135,59 @@
                     <label for="tool" class="block mb-2 font-medium">
                         AI tool
                     </label>
-                    <select id="tool" name="tool" class="field w-full">
+                    <select id="tool" name="tool" class="field w-full" data-ai-tool-selector>
                         <option value="explanation" {% if selected_tool == "explanation" %}selected{% endif %}>
-                            Explain a topic
+                            Topic explanation
+                        </option>
+                        <option value="notes" {% if selected_tool == "notes" %}selected{% endif %}>
+                            Topic-wise study notes
                         </option>
                         <option value="study_plan" {% if selected_tool == "study_plan" %}selected{% endif %}>
-                            Create my study plan
+                            Study plan
                         </option>
                         <option value="practice" {% if selected_tool == "practice" %}selected{% endif %}>
-                            Generate practice questions
+                            Practice MCQs
+                        </option>
+                        <option value="summary" {% if selected_tool == "summary" %}selected{% endif %}>
+                            Summarize educational content
+                        </option>
+                        <option value="question" {% if selected_tool == "question" %}selected{% endif %}>
+                            Educational question and answer
                         </option>
                     </select>
                 </div>
 
-                <div>
-                    <label for="topic" class="block mb-2 font-medium">
-                        Topic
-                    </label>
-                    <input
-                        id="topic"
-                        name="topic"
-                        type="text"
-                        class="field w-full"
-                        value="{{ topic }}"
-                        placeholder="For example: Linear Regression"
-                    >
-                    <p class="muted mt-1 text-sm">
-                        Required for explanations and practice questions.
-                    </p>
+                <div data-ai-tool-fields="explanation notes practice"
+                     {% if selected_tool != "explanation" and selected_tool != "notes" and selected_tool != "practice" %}hidden{% endif %}>
+                    <label for="topic" class="block mb-2 font-medium">Topic</label>
+                    <input id="topic"
+                           name="topic"
+                           type="text"
+                           class="field w-full"
+                           value="{{ topic }}"
+                           maxlength="120"
+                           placeholder="For example: Linear Regression"
+                           data-required-for="explanation notes practice"
+                           {% if selected_tool == "explanation" or selected_tool == "notes" or selected_tool == "practice" %}required{% endif %}>
+                    <p class="muted mt-1 text-sm">Used for topic explanations, study notes, and practice MCQs; don't enter personal information.</p>
                 </div>
 
-                <div>
-                    <label for="difficulty" class="block mb-2 font-medium">
-                        Difficulty
-                    </label>
-                    <select id="difficulty" name="difficulty" class="field w-full">
+                <div data-ai-tool-fields="explanation notes practice question"
+                     {% if selected_tool != "explanation" and selected_tool != "notes" and selected_tool != "practice" and selected_tool != "question" %}hidden{% endif %}>
+                    <label for="difficulty" class="block mb-2 font-medium">Difficulty</label>
+                    <select id="difficulty"
+                            name="difficulty"
+                            class="field w-full"
+                            data-required-for="explanation notes practice question"
+                            {% if selected_tool == "explanation" or selected_tool == "notes" or selected_tool == "practice" or selected_tool == "question" %}required{% endif %}>
                         <option value="beginner" {% if difficulty == "beginner" %}selected{% endif %}>Beginner</option>
                         <option value="intermediate" {% if difficulty == "intermediate" %}selected{% endif %}>Intermediate</option>
                         <option value="advanced" {% if difficulty == "advanced" %}selected{% endif %}>Advanced</option>
                     </select>
                 </div>
 
-                <div>
+                <div data-ai-tool-fields="practice"
+                     {% if selected_tool != "practice" %}hidden{% endif %}>
                     <label for="question_count" class="block mb-2 font-medium">
                         Number of practice questions
                     </label>
@@ -98,13 +203,62 @@
                     </select>
                 </div>
 
+                <div data-ai-tool-fields="summary"
+                     {% if selected_tool != "summary" %}hidden{% endif %}>
+                    <label for="educational_text" class="block mb-2 font-medium">
+                        Educational content to summarize
+                    </label>
+                    <textarea id="educational_text"
+                              name="educational_text"
+                              class="field w-full"
+                              rows="8"
+                              maxlength="{{ summary_source_limit }}"
+                              data-required-for="summary"
+                              {% if selected_tool == "summary" %}required{% endif %}>{{ educational_text }}</textarea>
+                    <p class="muted mt-1 text-sm">
+                        Up to {{ summary_source_limit }} characters. The text is sent to the configured AI provider for this request and is not saved as an academic record. Do not include names, student IDs, or other personal or confidential information.
+                    </p>
+                </div>
+
+                <div data-ai-tool-fields="question"
+                     {% if selected_tool != "question" %}hidden{% endif %}>
+                    <label for="question" class="block mb-2 font-medium">
+                        Your educational question
+                    </label>
+                    <textarea id="question"
+                              name="question"
+                              class="field w-full"
+                              rows="4"
+                              maxlength="500"
+                              data-required-for="question"
+                              {% if selected_tool == "question" %}required{% endif %}>{{ question }}</textarea>
+                    <p class="muted mt-1 text-sm">
+                        Maximum 500 characters. This question is sent to Groq for the request. Do not include names, student IDs, or confidential information.
+                    </p>
+                </div>
+
+                <div data-ai-tool-fields="study_plan"
+                     {% if selected_tool != "study_plan" %}hidden{% endif %}>
+                    <p class="muted text-sm" id="study-plan-data-notice">
+                        To personalize this plan, the selected subject name, recent assessment marks and feedback, and pending assessment details are sent to Groq for this request. They are not saved as an academic record; do not include personal identifiers in any text you submit.
+                    </p>
+                    <label class="mt-3 flex items-start gap-2 text-sm" for="academic_data_consent">
+                        <input id="academic_data_consent"
+                               name="academic_data_consent"
+                               type="checkbox"
+                               value="yes"
+                               aria-describedby="study-plan-data-notice"
+                               data-required-for="study_plan"
+                               {% if academic_data_consent %}checked{% endif %}
+                               {% if selected_tool == "study_plan" %}required{% endif %}>
+                        <span>I understand and agree to send this academic context to Groq to generate my study plan.</span>
+                    </label>
+                </div>
+
                 <div class="flex flex-wrap gap-3">
                     <button type="submit" class="btn btn-primary">
-                        Generate
+                        Generate learning material
                     </button>
-                    <a href="{% url 'accounts:student_dashboard' %}" class="btn btn-secondary">
-                        Back to dashboard
-                    </a>
                 </div>
             </form>
         </div>
@@ -117,11 +271,19 @@
         </div>
     {% endif %}
 
+    <a href="{% url 'accounts:student_dashboard' %}" class="btn btn-ghost">
+        Back to dashboard
+    </a>
+
     {% if result %}
-        <div class="card">
-            <h2 class="text-xl font-semibold mb-3">Generated learning material</h2>
-            <div class="whitespace-pre-wrap break-words">{{ result }}</div>
-        </div>
+        <section class="card" aria-live="polite" aria-labelledby="generated-material-heading">
+            <span class="badge tone-brand">AI-generated · review before use</span>
+            <h2 id="generated-material-heading" class="mt-3 text-xl font-semibold">
+                Generated learning material
+            </h2>
+            <div class="ai-output mt-3">{{ result }}</div>
+        </section>
+    {% endif %}
     {% endif %}
 </div>
 {% endblock %}
