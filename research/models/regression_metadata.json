@@ -1,0 +1,100 @@
+{
+  "early": {
+    "feature_columns": [
+      "school",
+      "sex",
+      "age",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Medu",
+      "Fedu",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "traveltime",
+      "studytime",
+      "failures",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences"
+    ],
+    "target": "G3",
+    "scenario": "Early Prediction",
+    "model_name": "Random Forest",
+    "cv_metrics": {
+      "mae": 2.9626359126984125,
+      "rmse": 3.962810856996213,
+      "r2": 0.19890553694398566
+    },
+    "holdout_metrics": {
+      "mae": 3.0021518987341773,
+      "rmse": 3.7686866059911663,
+      "r2": 0.30734133169755884
+    },
+    "training_rows": 395
+  },
+  "later": {
+    "feature_columns": [
+      "school",
+      "sex",
+      "age",
+      "address",
+      "famsize",
+      "Pstatus",
+      "Medu",
+      "Fedu",
+      "Mjob",
+      "Fjob",
+      "reason",
+      "guardian",
+      "traveltime",
+      "studytime",
+      "failures",
+      "schoolsup",
+      "famsup",
+      "paid",
+      "activities",
+      "nursery",
+      "higher",
+      "internet",
+      "romantic",
+      "famrel",
+      "freetime",
+      "goout",
+      "Dalc",
+      "Walc",
+      "health",
+      "absences",
+      "G1",
+      "G2"
+    ],
+    "target": "G3",
+    "scenario": "Later Prediction",
+    "model_name": "Random Forest",
+    "cv_metrics": {
+      "mae": 0.9544672619047618,
+      "rmse": 1.5038249783378403,
+      "r2": 0.8889507698540682
+    },
+    "holdout_metrics": {
+      "mae": 1.2137974683544304,
+      "rmse": 2.0088270398293044,
+      "r2": 0.8032003524208421
+    },
+    "training_rows": 395
+  }
+}

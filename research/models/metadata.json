@@ -7,5 +7,36 @@
     ],
     "model_type": "Random Forest Classifier",
     "threshold": 10,
-    "note": "Research models; not yet validated for SmartEducation application data."
+    "evaluation_method": "Five-fold StratifiedKFold on training data; final metrics on the stratified holdout split.",
+    "evaluation": {
+        "early": {
+            "cv_metrics": {
+                "CV Accuracy": 0.6930059523809524,
+                "CV Precision": 0.6843137254901961,
+                "CV Recall": 0.2714285714285714,
+                "CV F1 Score": 0.36231431431431427
+            },
+            "holdout_metrics": {
+                "Accuracy": 0.7215189873417721,
+                "Precision": 0.6666666666666666,
+                "Recall": 0.3076923076923077,
+                "F1 Score": 0.42105263157894735
+            }
+        },
+        "later": {
+            "cv_metrics": {
+                "CV Accuracy": 0.9083829365079363,
+                "CV Precision": 0.8398550724637681,
+                "CV Recall": 0.8952380952380953,
+                "CV F1 Score": 0.8646957378664695
+            },
+            "holdout_metrics": {
+                "Accuracy": 0.9113924050632911,
+                "Precision": 0.8518518518518519,
+                "Recall": 0.8846153846153846,
+                "F1 Score": 0.8679245283018868
+            }
+        }
+    },
+    "note": "Research models; not validated for SmartEducation application data."
 }

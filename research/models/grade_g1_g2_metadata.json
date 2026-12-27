@@ -1,0 +1,107 @@
+{
+  "dataset": "UCI Student Performance - Mathematics",
+  "dataset_rows": 395,
+  "features": [
+    "G1",
+    "G2"
+  ],
+  "target": "G3",
+  "grade_range": [
+    0,
+    20
+  ],
+  "random_state": 42,
+  "holdout": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "dummy_regressor": {
+      "mae": 3.646,
+      "rmse": 4.55,
+      "r2": -0.01
+    },
+    "random_forest": {
+      "mae": 1.36,
+      "rmse": 2.169,
+      "r2": 0.771
+    },
+    "deep_learning": {
+      "mae": 1.964,
+      "rmse": 2.607,
+      "r2": 0.669
+    }
+  },
+  "performance_categories": {
+    "labels": [
+      "Lower (0-9)",
+      "Middle (10-14)",
+      "Higher (15-20)"
+    ],
+    "boundaries": "0-9, 10-14, and 15-20 on the UCI 0-20 G3 scale",
+    "classification_cv": {
+      "method": "5-fold stratified CV on the training partition only",
+      "dummy_classifier": {
+        "accuracy": 0.487,
+        "macro_precision": 0.162,
+        "macro_recall": 0.333,
+        "macro_f1": 0.218
+      },
+      "random_forest": {
+        "accuracy": 0.886,
+        "macro_precision": 0.894,
+        "macro_recall": 0.899,
+        "macro_f1": 0.893
+      }
+    },
+    "classification_holdout": {
+      "dummy_classifier": {
+        "accuracy": 0.481,
+        "macro_precision": 0.16,
+        "macro_recall": 0.333,
+        "macro_f1": 0.217
+      },
+      "random_forest": {
+        "accuracy": 0.899,
+        "macro_precision": 0.902,
+        "macro_recall": 0.918,
+        "macro_f1": 0.909
+      }
+    }
+  },
+  "cross_validation": {
+    "method": "5-fold shuffled KFold on the training split only",
+    "random_state": 42,
+    "dummy_regressor": {
+      "mae": 3.403,
+      "rmse": 4.563,
+      "r2": -0.035
+    },
+    "random_forest": {
+      "mae": 1.261,
+      "rmse": 2.09,
+      "r2": 0.777
+    },
+    "deep_learning": {
+      "mae": 1.824,
+      "rmse": 2.331,
+      "r2": 0.729
+    }
+  },
+  "deep_learning": {
+    "architecture": [
+      2,
+      64,
+      32,
+      1
+    ],
+    "epochs": 200,
+    "optimizer": "Adam",
+    "learning_rate": 0.001
+  },
+  "artifacts": [
+    "grade_g1_g2_random_forest.joblib",
+    "grade_g1_g2_category_classifier.joblib",
+    "grade_g1_g2_dl_state.pt",
+    "grade_g1_g2_dl_scaler.joblib"
+  ],
+  "scope": "Research demonstration only. Uses user-entered UCI Mathematics period grades; does not read or predict from SmartEducation academic records and is not validated for other cohorts or subjects."
+}

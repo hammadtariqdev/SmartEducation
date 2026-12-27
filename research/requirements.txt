@@ -5,6 +5,8 @@ scipy
 matplotlib
 seaborn
 scikit-learn
+torch==2.16.0
 jupyterlab
 ipykernel
 nbformat
+joblib==1.6.0
